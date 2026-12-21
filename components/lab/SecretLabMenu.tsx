@@ -11,16 +11,37 @@ import {
   ChevronDown,
   ChevronUp,
   FlaskConical,
+  FileText,
+  Gamepad2,
+  Clock,
+  Sun,
+  Sunset,
+  Moon,
 } from 'lucide-react';
-import { DESIGN_ERAS, useEra } from '../../contexts/EraContext';
+import { DESIGN_ERAS, TimePreference, useEra } from '../../contexts/EraContext';
 import { useXRay } from '../../contexts/XRayContext';
 import { useLab } from '../../contexts/LabContext';
 import { ACHIEVEMENTS, useSound } from '../../contexts/SoundContext';
 
+const TIME_OPTIONS: { id: TimePreference; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+  { id: 'auto', label: 'Auto', icon: Clock },
+  { id: 'day', label: 'Day', icon: Sun },
+  { id: 'sunset', label: 'Dusk', icon: Sunset },
+  { id: 'night', label: 'Night', icon: Moon },
+];
+
 const SecretLabMenu: React.FC = () => {
-  const { labMenuOpen, closeLabMenu, toggleGravity, gravityActive, openPalette } = useLab();
+  const {
+    labMenuOpen,
+    closeLabMenu,
+    toggleGravity,
+    gravityActive,
+    openPalette,
+    openCharacterSheet,
+    openArcade,
+  } = useLab();
   const { enabled: xrayEnabled, toggle: toggleXRay } = useXRay();
-  const { era, setEra } = useEra();
+  const { era, setEra, timePref, setTimePref, timeOfDay } = useEra();
   const { soundEnabled, toggleSound, unlocked, play } = useSound();
   const [showAchievements, setShowAchievements] = useState(false);
   const panelRef = useRef<HTMLDivElement | null>(null);
@@ -55,7 +76,7 @@ const SecretLabMenu: React.FC = () => {
       data-lab-popover="true"
       role="dialog"
       aria-label="Hidden Lab menu"
-      className="fixed top-[76px] right-4 sm:right-6 z-[76] w-[calc(100vw-2rem)] max-w-[312px] max-h-[calc(100vh-6rem)] overflow-y-auto rounded-xl bg-stone-950/95 border border-stone-700 p-3 text-stone-100 custom-scrollbar"
+      className="fixed top-[76px] right-4 sm:right-6 z-[76] w-[calc(100vw-2rem)] max-w-[320px] max-h-[calc(100vh-6rem)] overflow-y-auto rounded-xl bg-stone-950/95 border border-stone-700 p-3 text-stone-100 custom-scrollbar"
     >
       {/* Header */}
       <div className="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-stone-800">
@@ -82,8 +103,40 @@ const SecretLabMenu: React.FC = () => {
         </button>
       </div>
 
-      {/* Section: Interactive Modes */}
+      {/* Section: Interactive Modes & Cartridges */}
       <div className="space-y-1">
+        <button
+          data-lab-control="true"
+          data-xray-control="true"
+          onClick={() => {
+            play('switch');
+            openCharacterSheet();
+          }}
+          className="w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-lg border border-transparent text-stone-200 hover:bg-stone-800 hover:text-white text-left transition-colors active:scale-[0.98]"
+        >
+          <span className="flex items-center gap-2.5 min-w-0">
+            <FileText className="w-4 h-4 text-amber-400 shrink-0" />
+            <span className="text-xs font-medium whitespace-nowrap">Character Sheet (PDF)</span>
+          </span>
+          <span className="font-xray-mono text-[10px] text-stone-400 whitespace-nowrap">CV</span>
+        </button>
+
+        <button
+          data-lab-control="true"
+          data-xray-control="true"
+          onClick={() => {
+            play('switch');
+            openArcade();
+          }}
+          className="w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-lg border border-transparent text-stone-200 hover:bg-stone-800 hover:text-white text-left transition-colors active:scale-[0.98]"
+        >
+          <span className="flex items-center gap-2.5 min-w-0">
+            <Gamepad2 className="w-4 h-4 text-amber-400 shrink-0" />
+            <span className="text-xs font-medium whitespace-nowrap">Stack Breaker</span>
+          </span>
+          <span className="font-xray-mono text-[10px] text-emerald-400 whitespace-nowrap">PLAY</span>
+        </button>
+
         <button
           data-lab-control="true"
           data-xray-control="true"
@@ -92,7 +145,7 @@ const SecretLabMenu: React.FC = () => {
             closeLabMenu();
             toggleXRay();
           }}
-          className={`w-full flex items-center justify-between gap-3 px-2.5 py-2.5 rounded-lg border text-left transition-colors active:scale-[0.98] ${
+          className={`w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-lg border text-left transition-colors active:scale-[0.98] ${
             xrayEnabled
               ? 'bg-amber-500/15 border-amber-400/50 text-amber-200'
               : 'border-transparent text-stone-200 hover:bg-stone-800 hover:text-white'
@@ -117,7 +170,7 @@ const SecretLabMenu: React.FC = () => {
             closeLabMenu();
             toggleGravity();
           }}
-          className={`w-full flex items-center justify-between gap-3 px-2.5 py-2.5 rounded-lg border text-left transition-colors active:scale-[0.98] ${
+          className={`w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-lg border text-left transition-colors active:scale-[0.98] ${
             gravityActive
               ? 'bg-amber-500/15 border-amber-400/50 text-amber-200'
               : 'border-transparent text-stone-200 hover:bg-stone-800 hover:text-white'
@@ -141,7 +194,7 @@ const SecretLabMenu: React.FC = () => {
             play('click');
             openPalette('palette');
           }}
-          className="w-full flex items-center justify-between gap-3 px-2.5 py-2.5 rounded-lg border border-transparent text-stone-200 hover:bg-stone-800 hover:text-white text-left transition-colors active:scale-[0.98]"
+          className="w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-lg border border-transparent text-stone-200 hover:bg-stone-800 hover:text-white text-left transition-colors active:scale-[0.98]"
         >
           <span className="flex items-center gap-2.5 min-w-0">
             <Terminal className="w-4 h-4 text-amber-400 shrink-0" />
@@ -188,6 +241,45 @@ const SecretLabMenu: React.FC = () => {
                 </span>
                 <span className="text-[11px] font-medium truncate flex-1">{item.label}</span>
                 {active && <Check className="w-3 h-3 text-amber-400 shrink-0" />}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Section: Pixel Time-of-Day Sky */}
+      <div className="mt-3 pt-3 border-t border-stone-800">
+        <div className="flex items-center justify-between px-1 mb-2">
+          <span className="font-xray-mono text-[10px] text-stone-400 uppercase tracking-wider">
+            Pixel Sky
+          </span>
+          <span className="font-xray-mono text-[10px] text-amber-400 capitalize">
+            {timeOfDay}
+          </span>
+        </div>
+        <div className="grid grid-cols-4 gap-1">
+          {TIME_OPTIONS.map((opt) => {
+            const Icon = opt.icon;
+            const active = timePref === opt.id;
+            return (
+              <button
+                data-lab-control="true"
+                data-xray-control="true"
+                key={opt.id}
+                onClick={() => {
+                  play('click');
+                  if (era !== 'pixel') setEra('pixel');
+                  setTimePref(opt.id);
+                }}
+                aria-pressed={active}
+                className={`flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-lg border text-[10px] font-medium transition-colors whitespace-nowrap ${
+                  active
+                    ? 'bg-stone-800 border-amber-400/60 text-amber-300'
+                    : 'bg-stone-900/70 border-stone-800 text-stone-300 hover:border-stone-600 hover:text-white'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5" />
+                <span>{opt.label}</span>
               </button>
             );
           })}

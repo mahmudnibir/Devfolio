@@ -49,6 +49,18 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     desc: 'Entered the classic Konami Code.',
     hint: '↑ ↑ ↓ ↓ ← → ← → B A',
   },
+  {
+    id: 'sheet',
+    title: 'Guild Scholar',
+    desc: 'Inspected the printable Character Sheet résumé.',
+    hint: 'Open Character Sheet in Secret Lab',
+  },
+  {
+    id: 'arcade',
+    title: 'Cartridge Champion',
+    desc: 'Cleared a stage or hit 250 pts in Stack Breaker.',
+    hint: 'Play Stack Breaker in Secret Lab',
+  },
 ];
 
 interface SoundContextType {

@@ -631,3 +631,291 @@ html[data-era="swiss"] header button[data-lab-trigger="true"] {
   pointer-events: none !important;
   transition: opacity 260ms ease !important;
 }
+
+/* ============================================================================
+   Time-of-Day Pixel Sky & Palette (active inside Pixel Art era)
+   ============================================================================ */
+.hero-pixel-stars {
+  display: none;
+}
+
+html[data-era="pixel"][data-time="sunset"],
+html[data-era="pixel"][data-time="sunset"] body {
+  background-color: #f6e0c6 !important;
+  color: #36201a !important;
+}
+
+html[data-era="pixel"][data-time="sunset"] .bg-cream-50,
+html[data-era="pixel"][data-time="sunset"] .bg-cream-50\/80,
+html[data-era="pixel"][data-time="sunset"] .bg-cream-50\/95 {
+  background-color: #f6e0c6 !important;
+}
+
+html[data-era="pixel"][data-time="sunset"] .bg-cream-100,
+html[data-era="pixel"][data-time="sunset"] .bg-cream-100\/50,
+html[data-era="pixel"][data-time="sunset"] .bg-cream-100\/80,
+html[data-era="pixel"][data-time="sunset"] .bg-white,
+html[data-era="pixel"][data-time="sunset"] [data-xray-component="ProjectCard"],
+html[data-era="pixel"][data-time="sunset"] #blog article,
+html[data-era="pixel"][data-time="sunset"] #contact form,
+html[data-era="pixel"][data-time="sunset"] #about .border-dashed,
+html[data-era="pixel"][data-time="sunset"] #testimonials .rounded-lg,
+html[data-era="pixel"][data-time="sunset"] #skills [data-xray-component="Skills"] > div > div,
+html[data-era="pixel"][data-time="sunset"] #skills aside > div {
+  background-color: #fff2e2 !important;
+  border-color: #3b221a !important;
+  box-shadow: 5px 5px 0px #7c2d12 !important;
+}
+
+html[data-era="pixel"][data-time="sunset"] header {
+  background-color: #f6e0c6 !important;
+  border-bottom-color: #3b221a !important;
+  box-shadow: 0 3px 0 0 #deb894 !important;
+}
+
+html[data-era="pixel"][data-time="sunset"] .hero-sky-bg {
+  background-image:
+    radial-gradient(ellipse at 72% 28%, rgba(234, 88, 12, 0.2), transparent 58%),
+    linear-gradient(to bottom, #f7d5b2 0%, #f6e0c6 65%) !important;
+}
+
+html[data-era="pixel"][data-time="sunset"] #hero h2 {
+  text-shadow: 3px 3px 0px #ea580c !important;
+}
+
+html[data-era="pixel"][data-time="sunset"] footer {
+  background-color: #2d1814 !important;
+  border-top-color: #fb923c !important;
+}
+
+/* Cozy Lamp-Lit Night Mode */
+html[data-era="pixel"][data-time="night"],
+html[data-era="pixel"][data-time="night"] body {
+  background-color: #141122 !important;
+  color: #f2ead8 !important;
+  background-image:
+    linear-gradient(to right, rgba(245, 158, 11, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 158, 11, 0.055) 1px, transparent 1px) !important;
+  background-size: 16px 16px !important;
+}
+
+html[data-era="pixel"][data-time="night"] .bg-cream-50,
+html[data-era="pixel"][data-time="night"] .bg-cream-50\/80,
+html[data-era="pixel"][data-time="night"] .bg-cream-50\/90,
+html[data-era="pixel"][data-time="night"] .bg-cream-50\/95 {
+  background-color: #141122 !important;
+}
+
+html[data-era="pixel"][data-time="night"] .bg-cream-100,
+html[data-era="pixel"][data-time="night"] .bg-cream-100\/50,
+html[data-era="pixel"][data-time="night"] .bg-cream-100\/80,
+html[data-era="pixel"][data-time="night"] .bg-white,
+html[data-era="pixel"][data-time="night"] [data-xray-component="ProjectCard"],
+html[data-era="pixel"][data-time="night"] #blog article,
+html[data-era="pixel"][data-time="night"] #projects .max-w-3xl,
+html[data-era="pixel"][data-time="night"] #contact form,
+html[data-era="pixel"][data-time="night"] #about .border-dashed,
+html[data-era="pixel"][data-time="night"] #testimonials .rounded-lg,
+html[data-era="pixel"][data-time="night"] #skills [data-xray-component="Skills"] > div > div,
+html[data-era="pixel"][data-time="night"] #skills aside > div {
+  background-color: #1f1a33 !important;
+  border-color: #52467a !important;
+  box-shadow: 5px 5px 0px #090710 !important;
+  color: #f2ead8 !important;
+}
+
+html[data-era="pixel"][data-time="night"] .bg-cream-200 {
+  background-color: #2b2444 !important;
+}
+
+html[data-era="pixel"][data-time="night"] header {
+  background-color: #18142a !important;
+  border-bottom: 3px solid #f59e0b !important;
+  box-shadow: 0 3px 0 0 #090710 !important;
+}
+
+html[data-era="pixel"][data-time="night"] header a:first-child,
+html[data-era="pixel"][data-time="night"] header nav a:not([class*="bg-amber-"]) {
+  color: #f2ead8 !important;
+}
+
+html[data-era="pixel"][data-time="night"] header nav a:not([class*="bg-amber-"]):hover {
+  color: #fbbf24 !important;
+}
+
+html[data-era="pixel"][data-time="night"] header button[aria-label="Toggle menu"] {
+  color: #f2ead8 !important;
+}
+
+html[data-era="pixel"][data-time="night"] main p,
+html[data-era="pixel"][data-time="night"] main li,
+html[data-era="pixel"][data-time="night"] main label,
+html[data-era="pixel"][data-time="night"] .text-stone-600,
+html[data-era="pixel"][data-time="night"] .text-stone-700,
+html[data-era="pixel"][data-time="night"] .text-stone-500 {
+  color: #d7cee6 !important;
+}
+
+html[data-era="pixel"][data-time="night"] main h2,
+html[data-era="pixel"][data-time="night"] main h3,
+html[data-era="pixel"][data-time="night"] main h4,
+html[data-era="pixel"][data-time="night"] article h1,
+html[data-era="pixel"][data-time="night"] .text-stone-800,
+html[data-era="pixel"][data-time="night"] .text-stone-900 {
+  color: #faf4e6 !important;
+  -webkit-text-fill-color: #faf4e6 !important;
+}
+
+html[data-era="pixel"][data-time="night"] #hero h1,
+html[data-era="pixel"][data-time="night"] .text-amber-600,
+html[data-era="pixel"][data-time="night"] .text-amber-500,
+html[data-era="pixel"][data-time="night"] .text-amber-700 {
+  color: #fbbf24 !important;
+}
+
+html[data-era="pixel"][data-time="night"] #hero h2 {
+  color: #faf4e6 !important;
+  -webkit-text-fill-color: #faf4e6 !important;
+  text-shadow: 3px 3px 0px #b45309 !important;
+}
+
+html[data-era="pixel"][data-time="night"] #hero h3 {
+  color: #34d399 !important;
+}
+
+html[data-era="pixel"][data-time="night"] .hero-orb-outer {
+  background-color: #1f1a33 !important;
+  border-color: #fbbf24 !important;
+  box-shadow: 10px 10px 0px #b45309, 10px 10px 0px 4px #090710 !important;
+}
+
+html[data-era="pixel"][data-time="night"] .hero-sky-bg {
+  background-image:
+    radial-gradient(ellipse at 70% 25%, rgba(245, 158, 11, 0.14), transparent 55%),
+    linear-gradient(to bottom, #0f0c1b 0%, #141122 100%) !important;
+}
+
+html[data-era="pixel"][data-time="night"] main input,
+html[data-era="pixel"][data-time="night"] main textarea {
+  background-color: #120f1f !important;
+  border-color: #52467a !important;
+  color: #faf4e6 !important;
+}
+
+html[data-era="pixel"][data-time="night"] #hero a[href="#projects"] {
+  background-color: #1f1a33 !important;
+  border-color: #fbbf24 !important;
+  color: #fbbf24 !important;
+  box-shadow: 4px 4px 0px #090710 !important;
+}
+
+html[data-era="pixel"][data-time="night"] #hero a[href="#projects"]:hover {
+  background-color: #fbbf24 !important;
+  color: #141122 !important;
+}
+
+html[data-era="pixel"][data-time="night"] span[class*="rounded-full"][class*="px-2"] {
+  background-color: #2b2444 !important;
+  border-color: #5c4f87 !important;
+  color: #faf4e6 !important;
+}
+
+html[data-era="pixel"][data-time="night"] #experience [data-xray-component="Experience"] {
+  border-left-color: #52467a !important;
+}
+
+html[data-era="pixel"][data-time="night"] #about img {
+  border-color: #fbbf24 !important;
+  box-shadow: 8px 8px 0px #2a8c62, 8px 8px 0px 4px #090710 !important;
+}
+
+html[data-era="pixel"][data-time="night"] footer {
+  background-color: #0d0a17 !important;
+  border-top-color: #fbbf24 !important;
+}
+
+html[data-era="pixel"][data-time="night"] .hero-pixel-stars {
+  display: block;
+}
+
+.pixel-star {
+  position: absolute;
+  background-color: #fef3c7;
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35);
+  animation: pixelTwinkle 2.8s steps(2, end) infinite;
+}
+
+.pixel-star-slow {
+  background-color: #fde68a;
+  animation-duration: 4.2s;
+  animation-delay: 0.7s;
+}
+
+.pixel-moon {
+  position: absolute;
+  top: 12%;
+  right: 12%;
+  width: 34px;
+  height: 34px;
+  background-color: #fde68a;
+  border: 3px solid #141122;
+  box-shadow: 5px 5px 0px rgba(245, 158, 11, 0.35);
+}
+
+.pixel-moon::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 18px;
+  height: 18px;
+  background-color: #100d1c;
+}
+
+@keyframes pixelTwinkle {
+  0%, 100% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-star {
+    animation: none;
+  }
+}
+
+/* ============================================================================
+   Clean Print / Save PDF Styling for the RPG Character Sheet Résumé
+   ============================================================================ */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #character-sheet-print,
+  #character-sheet-print * {
+    visibility: visible !important;
+  }
+
+  #character-sheet-print {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 18mm 14mm !important;
+    margin: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

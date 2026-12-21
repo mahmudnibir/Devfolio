@@ -78,7 +78,23 @@ const Hero: React.FC = () => {
             data-xray-note="2-column asymmetric split with staggered CSS entrance delays and lightweight scroll-linked vertical parallax (transform only, GPU-composited)."
             className="relative min-h-screen flex items-center justify-center overflow-hidden"
         >
-             <div className="absolute inset-0 bg-cream-50" style={{ backgroundImage: 'radial-gradient(ellipse at center, rgba(217, 119, 6, 0.1), transparent 70%)' }}></div>
+             <div className="hero-sky-bg absolute inset-0 bg-cream-50" style={{ backgroundImage: 'radial-gradient(ellipse at center, rgba(217, 119, 6, 0.1), transparent 70%)' }}></div>
+             {/* Cozy pixel starfield visible exclusively in Pixel Night mode */}
+             <div className="hero-pixel-stars absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+                <span className="pixel-star" style={{ top: '14%', left: '8%', width: 4, height: 4 }} />
+                <span className="pixel-star pixel-star-slow" style={{ top: '22%', left: '24%', width: 3, height: 3 }} />
+                <span className="pixel-star" style={{ top: '11%', left: '42%', width: 4, height: 4 }} />
+                <span className="pixel-star pixel-star-slow" style={{ top: '28%', left: '54%', width: 3, height: 3 }} />
+                <span className="pixel-star" style={{ top: '16%', left: '72%', width: 5, height: 5 }} />
+                <span className="pixel-star pixel-star-slow" style={{ top: '32%', left: '86%', width: 3, height: 3 }} />
+                <span className="pixel-star" style={{ top: '44%', left: '14%', width: 3, height: 3 }} />
+                <span className="pixel-star pixel-star-slow" style={{ top: '58%', left: '92%', width: 4, height: 4 }} />
+                <span className="pixel-star" style={{ top: '72%', left: '6%', width: 4, height: 4 }} />
+                <span className="pixel-star pixel-star-slow" style={{ top: '80%', left: '78%', width: 3, height: 3 }} />
+                <span className="pixel-star" style={{ top: '64%', left: '38%', width: 3, height: 3 }} />
+                <span className="pixel-star pixel-star-slow" style={{ top: '8%', left: '90%', width: 4, height: 4 }} />
+                <span className="pixel-moon" aria-hidden="true" />
+             </div>
             
             <div className="container mx-auto px-6 md:px-12 grid md:grid-cols-2 gap-12 items-center relative z-10">
                 <div className="max-w-xl text-center md:text-left">

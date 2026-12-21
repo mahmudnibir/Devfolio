@@ -1,6 +1,6 @@
 import React from 'react';
 import { Trophy, X } from 'lucide-react';
-import { useSound } from '../../contexts/SoundContext';
+import { ACHIEVEMENTS, useSound } from '../../contexts/SoundContext';
 
 const AchievementToast: React.FC = () => {
   const { recentToast, dismissToast, unlocked } = useSound();
@@ -22,7 +22,7 @@ const AchievementToast: React.FC = () => {
         </div>
         <div className="min-w-0 flex-1">
           <div className="font-xray-mono text-[10px] text-amber-400 tracking-wider">
-            Achievement Unlocked · {unlocked.length}/6
+            Achievement Unlocked · {unlocked.length}/{ACHIEVEMENTS.length}
           </div>
           <div className="text-sm font-bold text-white leading-snug mt-0.5">
             {recentToast.title}

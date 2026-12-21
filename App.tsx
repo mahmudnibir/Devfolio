@@ -25,6 +25,8 @@ import XRayOverlay from './components/xray/XRayOverlay';
 import GravityStage from './components/lab/GravityStage';
 import CommandTerminal from './components/lab/CommandTerminal';
 import AchievementToast from './components/lab/AchievementToast';
+import CharacterSheetModal from './components/lab/CharacterSheetModal';
+import StackBreakerGame from './components/lab/StackBreakerGame';
 
 const MainPortfolio: React.FC = () => (
   <>
@@ -49,7 +51,7 @@ const App: React.FC = () => {
   const { loading } = useContext(DataContext);
   const { isAuthenticated } = useAuth();
   const { disable } = useXRay();
-  const { stopGravity, closePalette } = useLab();
+  const { stopGravity, closePalette, closeCharacterSheet, closeArcade } = useLab();
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -69,8 +71,10 @@ const App: React.FC = () => {
       disable();
       stopGravity();
       closePalette();
+      closeCharacterSheet();
+      closeArcade();
     }
-  }, [isAdminRoute, disable, stopGravity, closePalette]);
+  }, [isAdminRoute, disable, stopGravity, closePalette, closeCharacterSheet, closeArcade]);
 
   const renderContent = () => {
     if (loading) {
@@ -101,6 +105,8 @@ const App: React.FC = () => {
         <>
           <GravityStage />
           <CommandTerminal />
+          <CharacterSheetModal />
+          <StackBreakerGame />
           <AchievementToast />
           <XRayOverlay />
         </>

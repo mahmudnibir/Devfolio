@@ -2,6 +2,8 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import { useXRay } from './XRayContext';
 
 export type DesignEra = 'pixel' | 'brutalist' | 'swiss' | 'blueprint';
+export type TimeOfDay = 'day' | 'sunset' | 'night';
+export type TimePreference = 'auto' | TimeOfDay;
 
 export interface EraMeta {
   id: DesignEra;
@@ -47,20 +49,62 @@ export const DESIGN_ERAS: EraMeta[] = [
   },
 ];
 
+function detectLocalTimeOfDay(): TimeOfDay {
+  const hour = new Date().getHours();
+  if (hour >= 6 && hour < 17) return 'day';
+  if ((hour >= 17 && hour < 20) || (hour >= 5 && hour < 6)) return 'sunset';
+  return 'night';
+}
+
+const TIME_PREF_KEY = 'nibir-time-pref-v1';
+
 interface EraContextType {
   era: DesignEra;
   setEra: (next: DesignEra) => void;
   cycleEra: () => void;
   clearEra: () => void;
+  timeOfDay: TimeOfDay;
+  timePref: TimePreference;
+  setTimePref: (pref: TimePreference) => void;
 }
 
 const EraContext = createContext<EraContextType | undefined>(undefined);
 
 export const EraProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [era, setEraState] = useState<DesignEra>('pixel');
+  const [timePref, setTimePrefState] = useState<TimePreference>('auto');
+  const [autoTime, setAutoTime] = useState<TimeOfDay>('day');
   const { enabled: xrayEnabled, viewMode: xrayViewMode, enable: enableXRay, disable: disableXRay } = useXRay();
 
-  // Keep <html data-era="..."> synchronized cleanly; default lands on Pixel Art
+  // Load saved time preference & check visitor local clock once per minute
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(TIME_PREF_KEY) as TimePreference | null;
+      if (saved === 'auto' || saved === 'day' || saved === 'sunset' || saved === 'night') {
+        setTimePrefState(saved);
+      }
+    } catch {
+      // ignore storage errors
+    }
+
+    const syncClock = () => setAutoTime(detectLocalTimeOfDay());
+    syncClock();
+    const timer = window.setInterval(syncClock, 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const setTimePref = useCallback((pref: TimePreference) => {
+    setTimePrefState(pref);
+    try {
+      window.localStorage.setItem(TIME_PREF_KEY, pref);
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const timeOfDay: TimeOfDay = timePref === 'auto' ? autoTime : timePref;
+
+  // Keep <html data-era="..."> and <html data-time="..."> synchronized cleanly
   useEffect(() => {
     const root = document.documentElement;
     const isBlueprintActive = xrayEnabled && xrayViewMode === 'full';
@@ -72,10 +116,13 @@ export const EraProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       root.setAttribute('data-era', effectiveEra);
     }
 
+    root.setAttribute('data-time', timeOfDay);
+
     return () => {
       root.removeAttribute('data-era');
+      root.removeAttribute('data-time');
     };
-  }, [era, xrayEnabled, xrayViewMode]);
+  }, [era, xrayEnabled, xrayViewMode, timeOfDay]);
 
   const setEra = useCallback(
     (next: DesignEra) => {
@@ -108,7 +155,17 @@ export const EraProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const activeEra: DesignEra = xrayEnabled && xrayViewMode === 'full' ? 'blueprint' : era;
 
   return (
-    <EraContext.Provider value={{ era: activeEra, setEra, cycleEra, clearEra }}>
+    <EraContext.Provider
+      value={{
+        era: activeEra,
+        setEra,
+        cycleEra,
+        clearEra,
+        timeOfDay,
+        timePref,
+        setTimePref,
+      }}
+    >
       {children}
     </EraContext.Provider>
   );

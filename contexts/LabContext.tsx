@@ -11,6 +11,8 @@ interface LabContextType {
   paletteTab: PaletteTab;
   labMenuOpen: boolean;
   labDiscovered: boolean;
+  characterSheetOpen: boolean;
+  arcadeOpen: boolean;
   startGravity: (mode?: GravityMode) => void;
   stopGravity: () => void;
   toggleGravity: () => void;
@@ -22,6 +24,10 @@ interface LabContextType {
   openLabMenu: () => void;
   closeLabMenu: () => void;
   toggleLabMenu: () => void;
+  openCharacterSheet: () => void;
+  closeCharacterSheet: () => void;
+  openArcade: () => void;
+  closeArcade: () => void;
 }
 
 const DISCOVERED_KEY = 'nibir-lab-discovered-v1';
@@ -35,6 +41,8 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [paletteTab, setPaletteTab] = useState<PaletteTab>('palette');
   const [labMenuOpen, setLabMenuOpen] = useState(false);
   const [labDiscovered, setLabDiscovered] = useState(true);
+  const [characterSheetOpen, setCharacterSheetOpen] = useState(false);
+  const [arcadeOpen, setArcadeOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -56,6 +64,8 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const openLabMenu = useCallback(() => {
     markDiscovered();
     setPaletteOpen(false);
+    setCharacterSheetOpen(false);
+    setArcadeOpen(false);
     setLabMenuOpen(true);
   }, [markDiscovered]);
 
@@ -68,15 +78,43 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (!prev) {
         markDiscovered();
         setPaletteOpen(false);
+        setCharacterSheetOpen(false);
+        setArcadeOpen(false);
       }
       return !prev;
     });
   }, [markDiscovered]);
 
+  const openCharacterSheet = useCallback(() => {
+    markDiscovered();
+    setLabMenuOpen(false);
+    setPaletteOpen(false);
+    setArcadeOpen(false);
+    setCharacterSheetOpen(true);
+  }, [markDiscovered]);
+
+  const closeCharacterSheet = useCallback(() => {
+    setCharacterSheetOpen(false);
+  }, []);
+
+  const openArcade = useCallback(() => {
+    markDiscovered();
+    setLabMenuOpen(false);
+    setPaletteOpen(false);
+    setCharacterSheetOpen(false);
+    setArcadeOpen(true);
+  }, [markDiscovered]);
+
+  const closeArcade = useCallback(() => {
+    setArcadeOpen(false);
+  }, []);
+
   const startGravity = useCallback((mode?: GravityMode) => {
     if (mode) setGravityModeState(mode);
     setPaletteOpen(false);
     setLabMenuOpen(false);
+    setCharacterSheetOpen(false);
+    setArcadeOpen(false);
     setGravityActive(true);
   }, []);
 
@@ -93,6 +131,8 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
       setPaletteOpen(false);
       setLabMenuOpen(false);
+      setCharacterSheetOpen(false);
+      setArcadeOpen(false);
       return true;
     });
   }, []);
@@ -109,6 +149,8 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const openPalette = useCallback((tab: PaletteTab = 'palette') => {
     setLabMenuOpen(false);
+    setCharacterSheetOpen(false);
+    setArcadeOpen(false);
     setPaletteTab(tab);
     setPaletteOpen(true);
   }, []);
@@ -133,6 +175,8 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setLabMenuOpen(false);
+        setCharacterSheetOpen(false);
+        setArcadeOpen(false);
         setPaletteOpen((prev) => {
           if (!prev) setPaletteTab('palette');
           return !prev;
@@ -141,6 +185,16 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
 
       if (e.key === 'Escape') {
+        if (arcadeOpen) {
+          e.preventDefault();
+          setArcadeOpen(false);
+          return;
+        }
+        if (characterSheetOpen) {
+          e.preventDefault();
+          setCharacterSheetOpen(false);
+          return;
+        }
         if (labMenuOpen) {
           e.preventDefault();
           setLabMenuOpen(false);
@@ -159,7 +213,7 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         return;
       }
 
-      if (isEditable) return;
+      if (isEditable || arcadeOpen || characterSheetOpen) return;
 
       if (e.key === '?' && !e.metaKey && !e.ctrlKey && !e.altKey) {
         e.preventDefault();
@@ -199,7 +253,7 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [paletteOpen, paletteTab, gravityActive, labMenuOpen, toggleLabMenu]);
+  }, [paletteOpen, paletteTab, gravityActive, labMenuOpen, arcadeOpen, characterSheetOpen, toggleLabMenu]);
 
   return (
     <LabContext.Provider
@@ -211,6 +265,8 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         paletteTab,
         labMenuOpen,
         labDiscovered,
+        characterSheetOpen,
+        arcadeOpen,
         startGravity,
         stopGravity,
         toggleGravity,
@@ -222,6 +278,10 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         openLabMenu,
         closeLabMenu,
         toggleLabMenu,
+        openCharacterSheet,
+        closeCharacterSheet,
+        openArcade,
+        closeArcade,
       }}
     >
       {children}
