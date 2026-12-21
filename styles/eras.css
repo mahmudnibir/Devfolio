@@ -182,7 +182,7 @@ html[data-era="pixel"] #skills .rounded-full span {
 }
 
 /* Crisp pixel buttons with tactile step-press animation */
-html[data-era="pixel"] main button:not([data-lab-control]):not([data-xray-control]),
+html[data-era="pixel"] main button:not([data-lab-control]):not([data-xray-control]):not([data-project-control]),
 html[data-era="pixel"] main a[class*="bg-amber-"],
 html[data-era="pixel"] header a[class*="bg-amber-"] {
   font-family: 'Silkscreen', monospace !important;
@@ -195,7 +195,7 @@ html[data-era="pixel"] header a[class*="bg-amber-"] {
   transition: transform 80ms steps(2), box-shadow 80ms steps(2), background-color 80ms steps(2) !important;
 }
 
-html[data-era="pixel"] main button:not([data-lab-control]):not([data-xray-control]):hover,
+html[data-era="pixel"] main button:not([data-lab-control]):not([data-xray-control]):not([data-project-control]):hover,
 html[data-era="pixel"] main a[class*="bg-amber-"]:hover,
 html[data-era="pixel"] header a[class*="bg-amber-"]:hover {
   background-color: #fbbf24 !important;
@@ -203,11 +203,46 @@ html[data-era="pixel"] header a[class*="bg-amber-"]:hover {
   box-shadow: 5px 5px 0px #1f1b2e !important;
 }
 
-html[data-era="pixel"] main button:not([data-lab-control]):not([data-xray-control]):active,
+html[data-era="pixel"] main button:not([data-lab-control]):not([data-xray-control]):not([data-project-control]):active,
 html[data-era="pixel"] main a[class*="bg-amber-"]:active,
 html[data-era="pixel"] header a[class*="bg-amber-"]:active {
   transform: translate(3px, 3px) !important;
   box-shadow: 1px 1px 0px #1f1b2e !important;
+}
+
+/* Pixel-crisp Projects filter, sort & refresh controls */
+html[data-era="pixel"] #projects [role="group"] {
+  border-radius: 0px !important;
+  border: 2px solid #1f1b2e !important;
+  box-shadow: 3px 3px 0px #1f1b2e !important;
+}
+
+html[data-era="pixel"] #projects button[data-project-control] {
+  font-family: 'Silkscreen', monospace !important;
+  font-size: 0.72rem !important;
+  border-radius: 0px !important;
+  border-color: #1f1b2e !important;
+  transition: background-color 80ms steps(2), color 80ms steps(2), transform 80ms steps(2) !important;
+}
+
+html[data-era="pixel"] #projects button[data-project-control][aria-pressed="true"] {
+  background-color: #f59e0b !important;
+  color: #1f1b2e !important;
+}
+
+html[data-era="pixel"] #projects > div button[data-project-control]:not([aria-pressed="true"]):not(:disabled):hover {
+  background-color: #e7dcc4 !important;
+}
+
+html[data-era="pixel"] #projects .flex-wrap > button[data-project-control],
+html[data-era="pixel"] #projects button[aria-label="Refresh live repositories from GitHub"] {
+  border: 2px solid #1f1b2e !important;
+  box-shadow: 3px 3px 0px #1f1b2e !important;
+}
+
+html[data-era="pixel"] [data-xray-component="ProjectCard"] .bg-cream-200\/60 {
+  background-color: #efe5cf !important;
+  border-bottom: 2px solid #1f1b2e !important;
 }
 
 /* Secondary outlined button in Hero */
@@ -423,7 +458,7 @@ html[data-era="brutalist"] #about img {
   box-shadow: 8px 8px 0px #ffe600, 8px 8px 0px 3px #111111 !important;
 }
 
-html[data-era="brutalist"] main button:not([data-lab-control]):not([data-xray-control]),
+html[data-era="brutalist"] main button:not([data-lab-control]):not([data-xray-control]):not([data-project-control]),
 html[data-era="brutalist"] main a[class*="bg-amber-"],
 html[data-era="brutalist"] header a[class*="bg-amber-"] {
   background-color: #ffe600 !important;
@@ -431,6 +466,18 @@ html[data-era="brutalist"] header a[class*="bg-amber-"] {
   border: 2px solid #111111 !important;
   border-radius: 0px !important;
   box-shadow: 4px 4px 0px #111111 !important;
+  font-weight: 700 !important;
+}
+
+html[data-era="brutalist"] #projects [role="group"],
+html[data-era="brutalist"] #projects button[data-project-control] {
+  border-radius: 0px !important;
+  border-color: #111111 !important;
+}
+
+html[data-era="brutalist"] #projects button[data-project-control][aria-pressed="true"] {
+  background-color: #ffe600 !important;
+  color: #111111 !important;
   font-weight: 700 !important;
 }
 
@@ -525,13 +572,21 @@ html[data-era="swiss"] #projects .max-w-3xl,
 html[data-era="swiss"] #contact form,
 html[data-era="swiss"] #about .border-dashed,
 html[data-era="swiss"] #skills .rounded-full,
-html[data-era="swiss"] main button:not([data-lab-control]):not([data-xray-control]),
+html[data-era="swiss"] main button:not([data-lab-control]):not([data-xray-control]):not([data-project-control]),
+html[data-era="swiss"] #projects [role="group"],
+html[data-era="swiss"] #projects button[data-project-control],
 html[data-era="swiss"] main a[class*="bg-amber-"],
 html[data-era="swiss"] header a[class*="bg-amber-"],
 html[data-era="swiss"] main input,
 html[data-era="swiss"] main textarea {
   border-radius: 0px !important;
   box-shadow: none !important;
+}
+
+html[data-era="swiss"] #projects button[data-project-control][aria-pressed="true"] {
+  background-color: #111111 !important;
+  color: #f4f3ef !important;
+  border-color: #111111 !important;
 }
 
 html[data-era="swiss"] [data-xray-component="ProjectCard"] {
@@ -665,6 +720,11 @@ html[data-era="pixel"][data-time="sunset"] #skills aside > div {
   background-color: #fff2e2 !important;
   border-color: #3b221a !important;
   box-shadow: 5px 5px 0px #7c2d12 !important;
+}
+
+html[data-era="pixel"][data-time="sunset"] [data-xray-component="ProjectCard"] .bg-cream-200\/60 {
+  background-color: #f7dfc6 !important;
+  border-bottom-color: #3b221a !important;
 }
 
 html[data-era="pixel"][data-time="sunset"] header {
@@ -817,6 +877,62 @@ html[data-era="pixel"][data-time="night"] #hero a[href="#projects"]:hover {
 html[data-era="pixel"][data-time="night"] span[class*="rounded-full"][class*="px-2"] {
   background-color: #2b2444 !important;
   border-color: #5c4f87 !important;
+  color: #faf4e6 !important;
+}
+
+html[data-era="pixel"][data-time="night"] [data-xray-component="ProjectCard"] .bg-cream-200\/60 {
+  background-color: #282141 !important;
+  border-bottom-color: #52467a !important;
+}
+
+html[data-era="pixel"][data-time="night"] [data-xray-component="ProjectCard"] .border-cream-200 {
+  border-color: #3c325e !important;
+}
+
+html[data-era="pixel"][data-time="night"] [data-xray-component="ProjectCard"] .bg-cream-50 {
+  background-color: #141122 !important;
+  border-color: #52467a !important;
+  color: #fde68a !important;
+}
+
+html[data-era="pixel"][data-time="night"] [data-xray-component="ProjectCard"] .text-blue-700 {
+  color: #93c5fd !important;
+}
+
+html[data-era="pixel"][data-time="night"] [data-xray-component="ProjectCard"] .text-amber-800 {
+  color: #fcd34d !important;
+}
+
+html[data-era="pixel"][data-time="night"] [data-xray-component="ProjectCard"] .text-emerald-800 {
+  color: #6ee7b7 !important;
+}
+
+html[data-era="pixel"][data-time="night"] [data-xray-component="ProjectCard"] .text-orange-800 {
+  color: #fdba74 !important;
+}
+
+html[data-era="pixel"][data-time="night"] #projects [role="group"],
+html[data-era="pixel"][data-time="night"] #projects .flex-wrap > button[data-project-control],
+html[data-era="pixel"][data-time="night"] #projects button[aria-label="Refresh live repositories from GitHub"] {
+  border-color: #52467a !important;
+  box-shadow: 3px 3px 0px #090710 !important;
+}
+
+html[data-era="pixel"][data-time="night"] #projects button[data-project-control]:not([aria-pressed="true"]) {
+  background-color: #1f1a33 !important;
+  color: #e2daf0 !important;
+}
+
+html[data-era="pixel"][data-time="night"] #projects button[data-project-control]:not([aria-pressed="true"]):hover {
+  background-color: #2b2444 !important;
+}
+
+html[data-era="pixel"][data-time="night"] #projects button[data-project-control][aria-pressed="true"] {
+  background-color: #fbbf24 !important;
+  color: #141122 !important;
+}
+
+html[data-era="pixel"][data-time="night"] #projects strong {
   color: #faf4e6 !important;
 }
 

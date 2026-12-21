@@ -21,6 +21,10 @@ export interface Project {
   caseStudy?: CaseStudy;
   iframeUrl?: string;
   displayType?: ProjectDisplayType;
+  stars?: number;
+  language?: string;
+  updatedAt?: string;
+  isGitHub?: boolean;
 }
 
 export interface ExperienceItem {

@@ -331,6 +331,103 @@ app.post('/api/gemini/chat', async (req: Request, res: Response) => {
   }
 });
 
+// 4. Cached GitHub Live Repositories Proxy (@mahmudnibir)
+const GITHUB_USERNAME = 'mahmudnibir';
+const GITHUB_CACHE_TTL_MS = 15 * 60 * 1000;
+
+interface CachedGitHubRepo {
+  name: string;
+  description: string;
+  homepage: string;
+  html_url: string;
+  language: string;
+  topics: string[];
+  stargazers_count: number;
+  pushed_at: string;
+}
+
+let githubCache: { repos: CachedGitHubRepo[]; fetchedAt: number } | null = null;
+
+function normalizeSafeUrl(raw: unknown): string {
+  if (typeof raw !== 'string') return '';
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  try {
+    const parsed = new URL(candidate);
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '';
+    return parsed.toString();
+  } catch {
+    return '';
+  }
+}
+
+app.get('/api/github/projects', async (_req: Request, res: Response) => {
+  const now = Date.now();
+  if (githubCache && now - githubCache.fetchedAt < GITHUB_CACHE_TTL_MS) {
+    res.json({ username: GITHUB_USERNAME, repos: githubCache.repos, cached: true });
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      `https://api.github.com/users/${encodeURIComponent(GITHUB_USERNAME)}/repos?per_page=100&type=public&sort=updated`,
+      {
+        headers: {
+          Accept: 'application/vnd.github+json',
+          'User-Agent': 'nibir-portfolio',
+        },
+        signal: AbortSignal.timeout(8000),
+      }
+    );
+
+    if (!response.ok) {
+      if (githubCache) {
+        res.json({ username: GITHUB_USERNAME, repos: githubCache.repos, cached: true });
+        return;
+      }
+      res.status(502).json({ error: 'Unable to fetch GitHub repositories right now.' });
+      return;
+    }
+
+    const raw = await response.json();
+    if (!Array.isArray(raw)) {
+      res.status(502).json({ error: 'Unexpected GitHub response format.' });
+      return;
+    }
+
+    const repos: CachedGitHubRepo[] = raw
+      .filter((r: Record<string, unknown>) => !r?.fork && normalizeSafeUrl(r?.homepage).length > 0)
+      .map((r: Record<string, unknown>) => ({
+        name: sanitizeText(r?.name, 100),
+        description: sanitizeText(r?.description, 400),
+        homepage: normalizeSafeUrl(r?.homepage),
+        html_url: normalizeSafeUrl(r?.html_url),
+        language: sanitizeText(r?.language, 40) || 'Web',
+        topics: Array.isArray(r?.topics)
+          ? r.topics
+              .filter((t): t is string => typeof t === 'string')
+              .map((t) => sanitizeText(t, 40))
+              .filter(Boolean)
+              .slice(0, 6)
+          : [],
+        stargazers_count: typeof r?.stargazers_count === 'number' ? r.stargazers_count : 0,
+        pushed_at: sanitizeText(r?.pushed_at, 40),
+      }))
+      .filter((r) => Boolean(r.name && r.homepage && r.html_url));
+
+    githubCache = { repos, fetchedAt: now };
+    res.json({ username: GITHUB_USERNAME, repos, cached: false });
+  } catch (error) {
+    console.error('Error fetching GitHub repos:', error);
+    if (githubCache) {
+      res.json({ username: GITHUB_USERNAME, repos: githubCache.repos, cached: true });
+      return;
+    }
+    res.status(502).json({ error: 'Unable to reach GitHub right now.' });
+  }
+});
+
 // Return 404 JSON for unknown API routes
 app.all(/^\/api\/.*/, (_req: Request, res: Response) => {
   res.status(404).json({ error: 'API endpoint not found.' });
