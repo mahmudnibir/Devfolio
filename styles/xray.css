@@ -1,0 +1,198 @@
+/* ============================================================================
+   Architectural X-Ray / Blueprint Mode
+   Activates cleanly when <html data-xray="full"> is set.
+   Does not alter Design Mode in any way.
+   ============================================================================ */
+
+:root {
+  --bp-bg: #0b1420;
+  --bp-surface: #0f1c2d;
+  --bp-surface-alt: #132338;
+  --bp-line: rgba(125, 179, 240, 0.28);
+  --bp-line-strong: rgba(125, 179, 240, 0.58);
+  --bp-grid: rgba(125, 179, 240, 0.08);
+  --bp-grid-major: rgba(125, 179, 240, 0.16);
+  --bp-ink: #e8f1fb;
+  --bp-ink-muted: #93b4d8;
+  --bp-accent: #f59e0b;
+  --bp-blue: #60a5fa;
+  --bp-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Smooth canvas crossfade when entering/leaving X-Ray */
+html[data-xray="full"],
+html[data-xray="full"] body {
+  background-color: var(--bp-bg);
+  color: var(--bp-ink);
+}
+
+html[data-xray="full"] body {
+  background-image:
+    linear-gradient(to right, var(--bp-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bp-grid) 1px, transparent 1px),
+    linear-gradient(to right, var(--bp-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bp-grid-major) 1px, transparent 1px);
+  background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+  background-attachment: fixed;
+}
+
+/* Neutralize cream surfaces inside public portfolio pages */
+html[data-xray="full"] .bg-cream-50,
+html[data-xray="full"] .bg-cream-100,
+html[data-xray="full"] .bg-cream-200,
+html[data-xray="full"] .bg-cream-100\/50,
+html[data-xray="full"] .bg-cream-50\/80,
+html[data-xray="full"] .bg-cream-50\/95,
+html[data-xray="full"] .bg-cream-100\/80,
+html[data-xray="full"] .bg-white {
+  background-color: rgba(15, 28, 45, 0.72) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Strip soft glowing drop shadows in blueprint view — flat drafting precision */
+html[data-xray="full"] [class*="shadow-"],
+html[data-xray="full"] [data-xray-component] {
+  box-shadow: none !important;
+}
+
+/* Keep the floating X-Ray UI itself crisp and untouched by blueprint remapping */
+html[data-xray="full"] [data-xray-ui="true"],
+html[data-xray="full"] [data-xray-ui="true"] * {
+  background-image: none;
+}
+
+/* Structural hairline borders replace shadows */
+html[data-xray="full"] header {
+  background-color: rgba(11, 20, 32, 0.9) !important;
+  border-bottom: 1px dashed var(--bp-line-strong) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+html[data-xray="full"] footer {
+  background-color: rgba(11, 20, 32, 0.85) !important;
+  border-top: 1px dashed var(--bp-line-strong) !important;
+}
+
+html[data-xray="full"] [data-xray-component] {
+  outline: 1px solid var(--bp-line);
+  outline-offset: -1px;
+}
+
+/* Subtle section vertical padding hatch guides when Spacing layer is active */
+html[data-xray="full"][data-xray-spacing="on"] section[data-xray-section] {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(96, 165, 250, 0.045),
+    rgba(96, 165, 250, 0.045) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  border-top: 1px dashed var(--bp-line);
+  border-bottom: 1px dashed var(--bp-line);
+}
+
+/* Crisp blueprint typography hierarchy */
+html[data-xray="full"] h1,
+html[data-xray="full"] h2,
+html[data-xray="full"] h3,
+html[data-xray="full"] h4,
+html[data-xray="full"] strong,
+html[data-xray="full"] .text-stone-900,
+html[data-xray="full"] .text-stone-800 {
+  color: var(--bp-ink) !important;
+  -webkit-text-fill-color: var(--bp-ink) !important;
+  background: none !important;
+}
+
+html[data-xray="full"] p,
+html[data-xray="full"] li,
+html[data-xray="full"] .text-stone-700,
+html[data-xray="full"] .text-stone-600,
+html[data-xray="full"] .text-stone-500,
+html[data-xray="full"] .text-stone-400 {
+  color: var(--bp-ink-muted) !important;
+}
+
+html[data-xray="full"] .text-amber-600,
+html[data-xray="full"] .text-amber-500,
+html[data-xray="full"] .text-amber-700 {
+  color: #fbbf24 !important;
+}
+
+/* Hairline border remapping */
+html[data-xray="full"] [class*="border-cream-"],
+html[data-xray="full"] [class*="border-stone-"] {
+  border-color: var(--bp-line-strong) !important;
+}
+
+/* Blueprint wireframe buttons & controls */
+html[data-xray="full"] button:not([data-xray-control]),
+html[data-xray="full"] a[class*="bg-amber-"] {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+  color: #fcd34d !important;
+  border: 1px solid rgba(245, 158, 11, 0.65) !important;
+}
+
+html[data-xray="full"] input,
+html[data-xray="full"] textarea,
+html[data-xray="full"] select {
+  background-color: rgba(11, 20, 32, 0.85) !important;
+  border-color: var(--bp-line-strong) !important;
+  color: var(--bp-ink) !important;
+  font-family: var(--bp-mono);
+}
+
+html[data-xray="full"] input::placeholder,
+html[data-xray="full"] textarea::placeholder {
+  color: rgba(147, 180, 216, 0.55) !important;
+}
+
+/* Photographic blueprint treatment for images in Full X-Ray mode */
+html[data-xray="full"] img:not([data-xray-ui="true"] img) {
+  filter: grayscale(100%) contrast(1.08) brightness(0.82) sepia(22%) hue-rotate(176deg) saturate(165%);
+  outline: 1px dashed var(--bp-line-strong);
+  outline-offset: -1px;
+}
+
+/* Hide decorative glowing ambient orbs so real layout grid shines through */
+html[data-xray="full"] #hero .blur-3xl,
+html[data-xray="full"] #about .blur-2xl {
+  opacity: 0.1 !important;
+}
+
+/* Blueprint pill & tag wireframes */
+html[data-xray="full"] span[class*="rounded-full"][class*="px-2"] {
+  background-color: rgba(96, 165, 250, 0.1) !important;
+  color: #bfdbfe !important;
+  border: 1px solid var(--bp-line-strong) !important;
+  font-family: var(--bp-mono);
+}
+
+/* Ensure links and interactive hover remain obvious */
+html[data-xray="full"] main a:not([class*="bg-amber-"]):hover {
+  color: #fcd34d !important;
+}
+
+/* Circular Blueprint Loupe grid texture used in Lens mode */
+.xray-lens-surface {
+  background-color: rgba(11, 20, 32, 0.86);
+  background-image:
+    linear-gradient(to right, rgba(96, 165, 250, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(96, 165, 250, 0.2) 1px, transparent 1px),
+    linear-gradient(to right, rgba(96, 165, 250, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(96, 165, 250, 0.08) 1px, transparent 1px);
+  background-size: 64px 64px, 64px 64px, 16px 16px, 16px 16px;
+}
+
+.font-xray-mono {
+  font-family: var(--bp-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Respect user's reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .xray-transition {
+    transition: none !important;
+  }
+}

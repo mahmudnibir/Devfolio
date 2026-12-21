@@ -1,0 +1,8 @@
+{
+  "name": "AI-Powered Developer Portfolio",
+  "description": "A sleek, modern, and responsive portfolio web application for developers, featuring an AI-powered bio generator using the AI API.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

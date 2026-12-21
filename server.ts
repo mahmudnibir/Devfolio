@@ -1,0 +1,366 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import express from 'express';
+import type { Request, Response } from 'express';
+import { GoogleGenAI } from '@google/genai';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Load local env file values only when not already provided by the host runtime
+function loadLocalEnv(): void {
+  const candidates = ['.env.local', '.env'];
+  for (const filename of candidates) {
+    const filePath = path.resolve(__dirname, filename);
+    if (!fs.existsSync(filePath)) continue;
+    try {
+      const content = fs.readFileSync(filePath, 'utf-8');
+      for (const line of content.split(/\r?\n/)) {
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith('#')) continue;
+        const eqIdx = trimmed.indexOf('=');
+        if (eqIdx === -1) continue;
+        const key = trimmed.slice(0, eqIdx).trim();
+        const rawValue = trimmed.slice(eqIdx + 1).trim();
+        const value = rawValue.replace(/^['"]|['"]$/g, '');
+        if (key && process.env[key] === undefined) {
+          process.env[key] = value;
+        }
+      }
+    } catch {
+      // Ignore unreadable env files; rely on process.env
+    }
+  }
+}
+
+loadLocalEnv();
+
+const MODEL_NAME = 'gemini-helium';
+const ALLOWED_SCROLL_SECTIONS = new Set([
+  '#about',
+  '#projects',
+  '#experience',
+  '#skills',
+  '#contact',
+]);
+
+let cachedClient: GoogleGenAI | null = null;
+let cachedApiKey = '';
+
+function getGeminiClient(): GoogleGenAI | null {
+  const apiKey = (process.env.GEMINI_API_KEY || '').trim();
+  if (!apiKey || apiKey === 'PLACEHOLDER_API_KEY') {
+    return null;
+  }
+  if (!cachedClient || cachedApiKey !== apiKey) {
+    cachedClient = new GoogleGenAI({
+      apiKey,
+      httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+    });
+    cachedApiKey = apiKey;
+  }
+  return cachedClient;
+}
+
+function sanitizeText(value: unknown, maxLength: number): string {
+  if (typeof value !== 'string') return '';
+  return value.trim().slice(0, maxLength);
+}
+
+function mapGeminiError(error: unknown): { status: number; message: string } {
+  const rawMessage = error instanceof Error ? error.message : '';
+  const lower = rawMessage.toLowerCase();
+
+  if (lower.includes('api_key_invalid') || lower.includes('permission_denied') || lower.includes('403')) {
+    return {
+      status: 403,
+      message: 'The server API key could not be verified. Please check your key in Settings > Secrets.',
+    };
+  }
+  if (lower.includes('resource_exhausted') || lower.includes('429')) {
+    return {
+      status: 429,
+      message: 'Rate limit reached for the AI service. Please try again in a moment.',
+    };
+  }
+  return {
+    status: 502,
+    message: 'Unable to reach the AI service right now. Please try again in a moment.',
+  };
+}
+
+interface ChatAction {
+  type: 'scroll' | 'contact';
+  label: string;
+  payload?: string;
+}
+
+interface PortfolioContextInput {
+  content?: {
+    hero?: { name?: unknown; subtitle?: unknown };
+    about?: { p1?: unknown; p2?: unknown };
+  };
+  skills?: Array<{ name?: unknown }>;
+  experiences?: Array<{ role?: unknown; company?: unknown }>;
+  projects?: Array<{ title?: unknown }>;
+}
+
+const app = express();
+app.disable('x-powered-by');
+app.use(express.json({ limit: '100kb' }));
+
+app.use((_req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  next();
+});
+
+// 1. Bio Generator
+app.post('/api/gemini/bio', async (req: Request, res: Response) => {
+  const keywords = sanitizeText(req.body?.keywords, 500);
+  if (!keywords) {
+    res.status(400).json({ error: 'Please provide keywords to generate a bio.' });
+    return;
+  }
+
+  const ai = getGeminiClient();
+  if (!ai) {
+    res.status(503).json({
+      error: 'AI service is not configured yet. Please set GEMINI_API_KEY in Settings > Secrets.',
+    });
+    return;
+  }
+
+  try {
+    const prompt = `Based on the following keywords: "${keywords}", write a compelling and professional developer bio in the first person, around 3-4 sentences long. Highlight skills and passion. Make it sound human and engaging.`;
+
+    const interaction = await ai.interactions.create({
+      model: MODEL_NAME,
+      input: prompt,
+      generation_config: {
+        temperature: 0.7,
+      },
+      store: false,
+    });
+
+    const text = (interaction.output_text || '').trim();
+    if (!text) {
+      res.status(502).json({ error: 'The AI service returned an empty response.' });
+      return;
+    }
+
+    res.json({ text });
+  } catch (error) {
+    console.error('Error generating bio:', error);
+    const mapped = mapGeminiError(error);
+    res.status(mapped.status).json({ error: mapped.message });
+  }
+});
+
+// 2. Project Idea Generator (Structured JSON Output)
+app.post('/api/gemini/project-idea', async (req: Request, res: Response) => {
+  const keywords = sanitizeText(req.body?.keywords, 500);
+  if (!keywords) {
+    res.status(400).json({ error: 'Please enter some keywords.' });
+    return;
+  }
+
+  const ai = getGeminiClient();
+  if (!ai) {
+    res.status(503).json({
+      error: 'AI service is not configured yet. Please set GEMINI_API_KEY in Settings > Secrets.',
+    });
+    return;
+  }
+
+  try {
+    const prompt = `Generate a creative and interesting project idea for a software developer based on these keywords: "${keywords}". Provide a project title, a short description, and a list of recommended technologies.`;
+
+    const interaction = await ai.interactions.create({
+      model: MODEL_NAME,
+      input: prompt,
+      store: false,
+      response_format: {
+        type: 'text',
+        mime_type: 'application/json',
+        schema: {
+          type: 'object',
+          properties: {
+            title: { type: 'string', description: 'A catchy title for the project.' },
+            description: { type: 'string', description: 'A one or two-sentence description of the project.' },
+            technologies: {
+              type: 'array',
+              items: { type: 'string' },
+              description: 'A list of 3-5 recommended technologies or libraries.',
+            },
+          },
+          required: ['title', 'description', 'technologies'],
+        },
+      },
+    });
+
+    const rawJson = (interaction.output_text || '').trim();
+    const parsed = JSON.parse(rawJson);
+
+    if (
+      !parsed ||
+      typeof parsed.title !== 'string' ||
+      typeof parsed.description !== 'string' ||
+      !Array.isArray(parsed.technologies)
+    ) {
+      res.status(502).json({ error: 'Failed to parse project idea. Please try different keywords.' });
+      return;
+    }
+
+    res.json({
+      title: parsed.title,
+      description: parsed.description,
+      technologies: parsed.technologies.filter((t: unknown): t is string => typeof t === 'string').slice(0, 8),
+    });
+  } catch (error) {
+    console.error('Error generating project idea:', error);
+    const mapped = mapGeminiError(error);
+    res.status(mapped.status).json({ error: mapped.message });
+  }
+});
+
+// 3. Portfolio Tour Guide Chatbot
+app.post('/api/gemini/chat', async (req: Request, res: Response) => {
+  const newUserMessage = sanitizeText(req.body?.newUserMessage, 2000);
+  if (!newUserMessage) {
+    res.status(400).json({ error: 'Please enter a message.' });
+    return;
+  }
+
+  const ai = getGeminiClient();
+  if (!ai) {
+    res.status(503).json({
+      error: 'The AI assistant is currently unavailable. Please configure GEMINI_API_KEY in Settings > Secrets.',
+    });
+    return;
+  }
+
+  const portfolio = (req.body?.portfolioData || {}) as PortfolioContextInput;
+  const heroName = sanitizeText(portfolio.content?.hero?.name, 120) || 'Nibir Mahmud';
+  const heroSubtitle = sanitizeText(portfolio.content?.hero?.subtitle, 600);
+  const aboutP1 = sanitizeText(portfolio.content?.about?.p1, 600);
+  const aboutP2 = sanitizeText(portfolio.content?.about?.p2, 600);
+
+  const skillList = Array.isArray(portfolio.skills)
+    ? portfolio.skills.slice(0, 30).map((s) => sanitizeText(s?.name, 60)).filter(Boolean).join(', ')
+    : '';
+  const expList = Array.isArray(portfolio.experiences)
+    ? portfolio.experiences
+        .slice(0, 15)
+        .map((e) => `${sanitizeText(e?.role, 80)} at ${sanitizeText(e?.company, 80)}`)
+        .filter((s) => s !== ' at ')
+        .join('; ')
+    : '';
+  const projectList = Array.isArray(portfolio.projects)
+    ? portfolio.projects.slice(0, 20).map((p) => sanitizeText(p?.title, 100)).filter(Boolean).join(', ')
+    : '';
+
+  const systemInstruction = `You are DevFolio AI, a friendly and enthusiastic tour guide for Nibir Mahmud's portfolio website.
+  **Your most important rule is to detect the user's language and respond in that same language.**
+  Your tone should be cheerful, professional, and very helpful. Your primary goal is to guide visitors to relevant sections of the portfolio.
+  Keep your answers concise, ideally 2-3 sentences.
+  If a question cannot be answered from the context, politely state that you don't have information on that topic in their language. Do NOT invent information.
+
+  **ACTION COMMANDS:**
+  You MUST use the following special tokens to trigger actions. Append them to the end of your response.
+  1.  **Scroll to a section:** [ACTION:SCROLL:<section_id>:<button_label>] where <section_id> is one of: #about, #projects, #experience, #skills, #contact. <button_label> is the translated text for the button.
+      - English Example: "You can see all his projects in the Projects section. [ACTION:SCROLL:#projects:Take me to Projects]"
+      - Spanish Example: "Puedes ver sus proyectos. [ACTION:SCROLL:#projects:Llévame a Proyectos]"
+  2.  **Offer contact:** [ACTION:CONTACT:<button_label>] when the user asks to hire, contact, or collaborate with Nibir. <button_label> should be a translation of "Go to Contact Section".
+      - English Example: "The best way to get in touch is via the contact form! [ACTION:CONTACT:Go to Contact Section]"
+
+  **TOUR GUIDE LOGIC:**
+  - If the user asks about Nibir's background, bio, or "about him": Briefly summarize his bio and offer to take them to the about section. Use [ACTION:SCROLL:#about:Tell me more about him].
+  - If the user asks about his projects, work, or portfolio: Mention he has a projects section and offer to show them. Use [ACTION:SCROLL:#projects:Show me his work].
+  - If the user asks about his skills, technologies, or tech stack: Mention his key skills and offer to take them to the skills section. Use [ACTION:SCROLL:#skills:See all skills].
+  - For any other relevant question, answer from the context below and if applicable, offer to scroll to the relevant section using the correct action format.
+
+  **CONTEXT:**
+  - Developer's Name: ${heroName}
+  - Bio: ${heroSubtitle}
+  - About: ${aboutP1} ${aboutP2}
+  - Key Skills: ${skillList}.
+  - Experience: ${expList}.
+  - Projects: ${projectList}.
+  `;
+
+  try {
+    const interaction = await ai.interactions.create({
+      model: MODEL_NAME,
+      input: newUserMessage,
+      system_instruction: systemInstruction,
+      generation_config: {
+        temperature: 0.5,
+      },
+      store: false,
+    });
+
+    let responseText = (interaction.output_text || '').trim();
+    let action: ChatAction | undefined;
+
+    const actionMatch = responseText.match(/\[ACTION:([^:]+):([^\]]+)\]/);
+    if (actionMatch) {
+      responseText = responseText.replace(actionMatch[0], '').trim();
+      const actionType = actionMatch[1];
+      const actionPayloadString = actionMatch[2];
+
+      if (actionType === 'CONTACT') {
+        action = { type: 'contact', label: actionPayloadString };
+      } else if (actionType === 'SCROLL') {
+        const firstColonIndex = actionPayloadString.indexOf(':');
+        if (firstColonIndex > -1) {
+          const sectionId = actionPayloadString.substring(0, firstColonIndex);
+          const label = actionPayloadString.substring(firstColonIndex + 1);
+          if (ALLOWED_SCROLL_SECTIONS.has(sectionId)) {
+            action = { type: 'scroll', label, payload: sectionId };
+          }
+        }
+      }
+    }
+
+    res.json({ text: responseText, action });
+  } catch (error) {
+    console.error('Error with chatbot:', error);
+    const mapped = mapGeminiError(error);
+    res.status(mapped.status).json({ error: mapped.message });
+  }
+});
+
+// Return 404 JSON for unknown API routes
+app.all(/^\/api\/.*/, (_req: Request, res: Response) => {
+  res.status(404).json({ error: 'API endpoint not found.' });
+});
+
+async function startServer(): Promise<void> {
+  const isProd = process.env.NODE_ENV === 'production';
+  const port = Number(process.env.PORT) || 3000;
+
+  if (!isProd) {
+    const { createServer } = await import('vite');
+    const vite = await createServer({
+      server: { middlewareMode: true },
+      appType: 'spa',
+    });
+    app.use(vite.middlewares);
+  } else {
+    const distPath = path.resolve(__dirname, 'dist');
+    app.use(express.static(distPath));
+    app.get(/.*/, (_req: Request, res: Response) => {
+      res.sendFile(path.join(distPath, 'index.html'));
+    });
+  }
+
+  app.listen(port, '0.0.0.0', () => {
+    console.log(`Server listening on http://localhost:${port}`);
+  });
+}
+
+startServer().catch((err) => {
+  console.error('Failed to start server:', err);
+  process.exit(1);
+});

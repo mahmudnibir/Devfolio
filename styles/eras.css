@@ -1,0 +1,633 @@
+/* ============================================================================
+   Live Design Era Time Machine
+   Eras: pixel (default) | brutalist | swiss | blueprint (styles/xray.css)
+   Floating Lab UI ([data-lab-ui="true"] / [data-xray-ui="true"]) stays crisp.
+   ============================================================================ */
+
+/* ============================================================================
+   1. COZY 16-BIT PIXEL ART (DEFAULT)
+   Warm parchment, deep plum-indigo ink, stepped pixel borders, antique gold &
+   emerald accents, crisp pixel display headings + legible monospace prose.
+   ============================================================================ */
+html[data-era="pixel"],
+html[data-era="pixel"] body {
+  background-color: #f2ead8 !important;
+  color: #2d2640 !important;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace !important;
+}
+
+html[data-era="pixel"] body {
+  background-image:
+    linear-gradient(to right, rgba(31, 27, 46, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 27, 46, 0.055) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Override cream backgrounds cleanly */
+html[data-era="pixel"] .bg-cream-50,
+html[data-era="pixel"] .bg-cream-50\/80,
+html[data-era="pixel"] .bg-cream-50\/95 {
+  background-color: #f2ead8 !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-era="pixel"] .bg-cream-100,
+html[data-era="pixel"] .bg-cream-100\/50,
+html[data-era="pixel"] .bg-cream-100\/80,
+html[data-era="pixel"] .bg-white {
+  background-color: #faf4e6 !important;
+  background-image: none !important;
+}
+
+html[data-era="pixel"] .bg-cream-200 {
+  background-color: #e7dcc4 !important;
+}
+
+/* Pixel header bar with hard bottom double-border */
+html[data-era="pixel"] header {
+  background-color: #f2ead8 !important;
+  border-bottom: 3px solid #1f1b2e !important;
+  box-shadow: 0 3px 0 0 #d6c8ab !important;
+}
+
+html[data-era="pixel"] header a:first-child {
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 1rem !important;
+  letter-spacing: -0.02em;
+  color: #1f1b2e !important;
+}
+
+html[data-era="pixel"] header nav a:not([class*="bg-amber-"]) {
+  font-family: 'Silkscreen', monospace !important;
+  font-size: 0.78rem !important;
+  color: #2d2640 !important;
+}
+
+html[data-era="pixel"] header nav a:not([class*="bg-amber-"]):hover {
+  color: #b45309 !important;
+}
+
+/* Pixel footer */
+html[data-era="pixel"] footer {
+  background-color: #1f1b2e !important;
+  color: #f2ead8 !important;
+  border-top: 4px solid #f59e0b !important;
+}
+
+html[data-era="pixel"] footer a,
+html[data-era="pixel"] footer p,
+html[data-era="pixel"] footer span,
+html[data-era="pixel"] footer svg {
+  color: #f2ead8 !important;
+}
+
+html[data-era="pixel"] footer a:hover {
+  color: #fbbf24 !important;
+}
+
+/* Pixel display typography — carefully scaled so headlines never overflow */
+html[data-era="pixel"] #hero h1 {
+  font-family: 'Silkscreen', monospace !important;
+  font-size: 0.9rem !important;
+  color: #b45309 !important;
+  letter-spacing: 0.04em;
+}
+
+html[data-era="pixel"] #hero h2 {
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: clamp(1.6rem, 3.2vw, 2.75rem) !important;
+  line-height: 1.32 !important;
+  color: #1f1b2e !important;
+  -webkit-text-fill-color: #1f1b2e !important;
+  background: none !important;
+  text-shadow: 3px 3px 0px #f59e0b;
+}
+
+html[data-era="pixel"] #hero h3 {
+  font-family: 'Silkscreen', monospace !important;
+  font-size: clamp(1.1rem, 2.1vw, 1.65rem) !important;
+  line-height: 1.4 !important;
+  color: #2a8c62 !important;
+}
+
+html[data-era="pixel"] main section > div > h2 {
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: clamp(1.1rem, 2vw, 1.55rem) !important;
+  line-height: 1.45 !important;
+  color: #1f1b2e !important;
+  -webkit-text-fill-color: #1f1b2e !important;
+  background: none !important;
+}
+
+html[data-era="pixel"] main h3,
+html[data-era="pixel"] main h4,
+html[data-era="pixel"] article h1 {
+  font-family: 'Silkscreen', monospace !important;
+  color: #1f1b2e !important;
+  -webkit-text-fill-color: #1f1b2e !important;
+  background: none !important;
+}
+
+html[data-era="pixel"] article h1 {
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: clamp(1.35rem, 2.6vw, 2.1rem) !important;
+  line-height: 1.4 !important;
+}
+
+html[data-era="pixel"] main p,
+html[data-era="pixel"] main li {
+  font-family: 'JetBrains Mono', ui-monospace, monospace !important;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: #2d2640 !important;
+}
+
+/* Flatten rounded shapes into crisp 0px pixel geometry */
+html[data-era="pixel"] [data-xray-component="ProjectCard"],
+html[data-era="pixel"] #blog article,
+html[data-era="pixel"] #projects .max-w-3xl,
+html[data-era="pixel"] #contact form,
+html[data-era="pixel"] #about .border-dashed,
+html[data-era="pixel"] #testimonials .rounded-lg,
+html[data-era="pixel"] #skills [data-xray-component="Skills"] > div > div,
+html[data-era="pixel"] #skills aside > div {
+  border-radius: 0px !important;
+  border: 3px solid #1f1b2e !important;
+  background-color: #faf4e6 !important;
+  box-shadow: 5px 5px 0px #1f1b2e !important;
+}
+
+/* Subtle pixel notch elevation lift on cards */
+html[data-era="pixel"] [data-xray-component="ProjectCard"]:hover,
+html[data-era="pixel"] #blog article:hover {
+  transform: translate(-2px, -2px) !important;
+  box-shadow: 7px 7px 0px #1f1b2e !important;
+  transition: transform 80ms steps(2), box-shadow 80ms steps(2) !important;
+}
+
+/* Stepped pixel skill chips in marquee */
+html[data-era="pixel"] #skills .rounded-full {
+  border-radius: 0px !important;
+  border: 2px solid #1f1b2e !important;
+  background-color: #faf4e6 !important;
+  box-shadow: 3px 3px 0px #1f1b2e !important;
+  font-family: 'Silkscreen', monospace !important;
+}
+
+html[data-era="pixel"] #skills .rounded-full span {
+  font-family: 'Silkscreen', monospace !important;
+  font-size: 0.82rem !important;
+  color: #1f1b2e !important;
+}
+
+/* Crisp pixel buttons with tactile step-press animation */
+html[data-era="pixel"] main button:not([data-lab-control]):not([data-xray-control]),
+html[data-era="pixel"] main a[class*="bg-amber-"],
+html[data-era="pixel"] header a[class*="bg-amber-"] {
+  font-family: 'Silkscreen', monospace !important;
+  font-size: 0.78rem !important;
+  border-radius: 0px !important;
+  border: 3px solid #1f1b2e !important;
+  background-color: #f59e0b !important;
+  color: #1f1b2e !important;
+  box-shadow: 4px 4px 0px #1f1b2e !important;
+  transition: transform 80ms steps(2), box-shadow 80ms steps(2), background-color 80ms steps(2) !important;
+}
+
+html[data-era="pixel"] main button:not([data-lab-control]):not([data-xray-control]):hover,
+html[data-era="pixel"] main a[class*="bg-amber-"]:hover,
+html[data-era="pixel"] header a[class*="bg-amber-"]:hover {
+  background-color: #fbbf24 !important;
+  transform: translate(-1px, -1px) !important;
+  box-shadow: 5px 5px 0px #1f1b2e !important;
+}
+
+html[data-era="pixel"] main button:not([data-lab-control]):not([data-xray-control]):active,
+html[data-era="pixel"] main a[class*="bg-amber-"]:active,
+html[data-era="pixel"] header a[class*="bg-amber-"]:active {
+  transform: translate(3px, 3px) !important;
+  box-shadow: 1px 1px 0px #1f1b2e !important;
+}
+
+/* Secondary outlined button in Hero */
+html[data-era="pixel"] #hero a[href="#projects"] {
+  font-family: 'Silkscreen', monospace !important;
+  font-size: 0.78rem !important;
+  border-radius: 0px !important;
+  border: 3px solid #1f1b2e !important;
+  background-color: #faf4e6 !important;
+  color: #1f1b2e !important;
+  box-shadow: 4px 4px 0px #1f1b2e !important;
+}
+
+html[data-era="pixel"] #hero a[href="#projects"]:hover {
+  background-color: #2a8c62 !important;
+  color: #faf4e6 !important;
+}
+
+/* Pixelated filter & tags */
+html[data-era="pixel"] span[class*="rounded-full"][class*="px-2"] {
+  border-radius: 0px !important;
+  border: 1.5px solid #1f1b2e !important;
+  background-color: #e7dcc4 !important;
+  color: #1f1b2e !important;
+  font-family: 'Silkscreen', monospace !important;
+  font-size: 0.65rem !important;
+}
+
+/* Inputs & forms in crisp RPG dialogue style */
+html[data-era="pixel"] main input,
+html[data-era="pixel"] main textarea {
+  border-radius: 0px !important;
+  border: 2px solid #1f1b2e !important;
+  background-color: #fffdf7 !important;
+  color: #1f1b2e !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  box-shadow: inset 2px 2px 0px rgba(31, 27, 46, 0.1) !important;
+}
+
+html[data-era="pixel"] #projects .rounded-full.shadow-inner {
+  border-radius: 0px !important;
+  border: 2px solid #1f1b2e !important;
+  background-color: #e7dcc4 !important;
+  box-shadow: none !important;
+}
+
+html[data-era="pixel"] #projects .rounded-full.shadow-inner input {
+  border: none !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+}
+
+/* Pixelated avatar & project imagery */
+html[data-era="pixel"] #about img,
+html[data-era="pixel"] [data-xray-component="ProjectCard"] img,
+html[data-era="pixel"] #blog img,
+html[data-era="pixel"] article img {
+  border-radius: 0px !important;
+  image-rendering: pixelated;
+  filter: contrast(1.06) saturate(1.1);
+}
+
+html[data-era="pixel"] #about img {
+  border: 4px solid #1f1b2e !important;
+  box-shadow: 8px 8px 0px #2a8c62, 8px 8px 0px 4px #1f1b2e !important;
+}
+
+/* Transform the hero decorative orb into a crisp geometric 16-bit diamond frame */
+html[data-era="pixel"] #hero .blur-3xl,
+html[data-era="pixel"] #about .blur-2xl {
+  display: none !important;
+}
+
+html[data-era="pixel"] .hero-orb-outer {
+  border-radius: 0px !important;
+  border: 4px solid #1f1b2e !important;
+  background-color: #faf4e6 !important;
+  box-shadow: 10px 10px 0px #f59e0b, 10px 10px 0px 4px #1f1b2e !important;
+  transform: rotate(45deg);
+}
+
+html[data-era="pixel"] .hero-orb-inner {
+  border-radius: 0px !important;
+  border: 3px dashed #2a8c62 !important;
+  animation: none !important;
+}
+
+html[data-era="pixel"] .hero-orb-core {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 0px !important;
+  background-color: #f59e0b !important;
+  border: 3px solid #1f1b2e !important;
+  box-shadow: 4px 4px 0px #1f1b2e !important;
+}
+
+/* Timeline border in Experience */
+html[data-era="pixel"] #experience [data-xray-component="Experience"] {
+  border-left: 3px dashed #1f1b2e !important;
+}
+
+/* Color accent overrides with strong readability */
+html[data-era="pixel"] .text-amber-600,
+html[data-era="pixel"] .text-amber-500,
+html[data-era="pixel"] .text-amber-700 {
+  color: #b45309 !important;
+}
+
+/* Remove blurred shadows globally in Pixel mode */
+html[data-era="pixel"] [class*="shadow-"] {
+  box-shadow: none;
+}
+
+/* Keep section underline bar crisp and stepped */
+html[data-era="pixel"] section[data-xray-section] > div > .h-1 {
+  height: 6px !important;
+  border-radius: 0px !important;
+  background-color: rgba(31, 27, 46, 0.14) !important;
+}
+
+html[data-era="pixel"] section[data-xray-section] > div > .h-1 > div {
+  background-color: #d97706 !important;
+}
+
+/* Crisp custom pixel scrollbar */
+html[data-era="pixel"] .custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #1f1b2e;
+  border-radius: 0px;
+}
+
+
+/* ============================================================================
+   2. NEO-BRUTALIST ZINE
+   Hard ink borders, sharp 0px corners, solid offset shadows, acid-yellow pop
+   ============================================================================ */
+html[data-era="brutalist"],
+html[data-era="brutalist"] body {
+  background-color: #fafafa !important;
+  color: #111111 !important;
+}
+
+html[data-era="brutalist"] body {
+  background-image: radial-gradient(#d4d4d4 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+html[data-era="brutalist"] main h1,
+html[data-era="brutalist"] main h2,
+html[data-era="brutalist"] main h3,
+html[data-era="brutalist"] header a:first-child {
+  font-family: 'Oswald', 'Inter', sans-serif !important;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
+  background: none !important;
+}
+
+html[data-era="brutalist"] .bg-cream-50,
+html[data-era="brutalist"] .bg-cream-50\/80,
+html[data-era="brutalist"] .bg-cream-50\/95 {
+  background-color: #fafafa !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-era="brutalist"] .bg-cream-100,
+html[data-era="brutalist"] .bg-cream-100\/50,
+html[data-era="brutalist"] .bg-cream-200,
+html[data-era="brutalist"] .bg-white {
+  background-color: #ffffff !important;
+  background-image: none !important;
+}
+
+html[data-era="brutalist"] header {
+  background-color: #ffe600 !important;
+  border-bottom: 3px solid #111111 !important;
+  box-shadow: none !important;
+}
+
+html[data-era="brutalist"] footer {
+  background-color: #111111 !important;
+  color: #fafafa !important;
+  border-top: 3px solid #111111 !important;
+}
+
+html[data-era="brutalist"] footer a,
+html[data-era="brutalist"] footer p,
+html[data-era="brutalist"] footer span {
+  color: #fafafa !important;
+}
+
+html[data-era="brutalist"] [data-xray-component="ProjectCard"],
+html[data-era="brutalist"] #blog article,
+html[data-era="brutalist"] #contact form,
+html[data-era="brutalist"] #projects .max-w-3xl,
+html[data-era="brutalist"] #about .border-dashed,
+html[data-era="brutalist"] #skills .rounded-full {
+  border: 2px solid #111111 !important;
+  border-radius: 0px !important;
+  box-shadow: 5px 5px 0px #111111 !important;
+  background-color: #ffffff !important;
+}
+
+html[data-era="brutalist"] #hero .blur-3xl,
+html[data-era="brutalist"] #about .blur-2xl {
+  display: none !important;
+}
+
+html[data-era="brutalist"] #about img {
+  border-radius: 0px !important;
+  border: 3px solid #111111 !important;
+  box-shadow: 8px 8px 0px #ffe600, 8px 8px 0px 3px #111111 !important;
+}
+
+html[data-era="brutalist"] main button:not([data-lab-control]):not([data-xray-control]),
+html[data-era="brutalist"] main a[class*="bg-amber-"],
+html[data-era="brutalist"] header a[class*="bg-amber-"] {
+  background-color: #ffe600 !important;
+  color: #111111 !important;
+  border: 2px solid #111111 !important;
+  border-radius: 0px !important;
+  box-shadow: 4px 4px 0px #111111 !important;
+  font-weight: 700 !important;
+}
+
+html[data-era="brutalist"] main input,
+html[data-era="brutalist"] main textarea {
+  border: 2px solid #111111 !important;
+  border-radius: 0px !important;
+  background-color: #ffffff !important;
+  color: #111111 !important;
+}
+
+html[data-era="brutalist"] .text-amber-600,
+html[data-era="brutalist"] .text-amber-500,
+html[data-era="brutalist"] .text-amber-700 {
+  color: #111111 !important;
+}
+
+html[data-era="brutalist"] .text-stone-600,
+html[data-era="brutalist"] .text-stone-700,
+html[data-era="brutalist"] .text-stone-500 {
+  color: #262626 !important;
+}
+
+/* ============================================================================
+   3. SWISS POSTER GRID
+   Off-white architectural paper, crisp black ink, signal red accent, 0px radius
+   ============================================================================ */
+html[data-era="swiss"],
+html[data-era="swiss"] body {
+  background-color: #f4f3ef !important;
+  color: #111111 !important;
+}
+
+html[data-era="swiss"] .bg-cream-50,
+html[data-era="swiss"] .bg-cream-50\/80,
+html[data-era="swiss"] .bg-cream-50\/95 {
+  background-color: #f4f3ef !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-era="swiss"] .bg-cream-100,
+html[data-era="swiss"] .bg-cream-100\/50,
+html[data-era="swiss"] .bg-cream-200,
+html[data-era="swiss"] .bg-white {
+  background-color: #eae8e1 !important;
+  background-image: none !important;
+}
+
+html[data-era="swiss"] header {
+  background-color: #f4f3ef !important;
+  border-bottom: 1px solid #111111 !important;
+  box-shadow: none !important;
+}
+
+html[data-era="swiss"] footer {
+  background-color: #eae8e1 !important;
+  border-top: 1px solid #111111 !important;
+}
+
+html[data-era="swiss"] main h1,
+html[data-era="swiss"] main h2,
+html[data-era="swiss"] main h3 {
+  font-family: 'Oswald', 'Inter', sans-serif !important;
+  letter-spacing: -0.01em;
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
+  background: none !important;
+}
+
+html[data-era="swiss"] main section[data-xray-section] {
+  border-bottom: 1px solid rgba(17, 17, 17, 0.16);
+}
+
+html[data-era="swiss"] .text-amber-600,
+html[data-era="swiss"] .text-amber-500,
+html[data-era="swiss"] .text-amber-700 {
+  color: #dc2626 !important;
+}
+
+html[data-era="swiss"] .bg-amber-500 {
+  background-color: #dc2626 !important;
+}
+
+html[data-era="swiss"] [class*="border-amber-"] {
+  border-color: #dc2626 !important;
+}
+
+html[data-era="swiss"] [data-xray-component="ProjectCard"],
+html[data-era="swiss"] #blog article,
+html[data-era="swiss"] #projects .max-w-3xl,
+html[data-era="swiss"] #contact form,
+html[data-era="swiss"] #about .border-dashed,
+html[data-era="swiss"] #skills .rounded-full,
+html[data-era="swiss"] main button:not([data-lab-control]):not([data-xray-control]),
+html[data-era="swiss"] main a[class*="bg-amber-"],
+html[data-era="swiss"] header a[class*="bg-amber-"],
+html[data-era="swiss"] main input,
+html[data-era="swiss"] main textarea {
+  border-radius: 0px !important;
+  box-shadow: none !important;
+}
+
+html[data-era="swiss"] [data-xray-component="ProjectCard"] {
+  background-color: #f4f3ef !important;
+  border: 1px solid #111111 !important;
+}
+
+html[data-era="swiss"] #hero .blur-3xl,
+html[data-era="swiss"] #about .blur-2xl {
+  display: none !important;
+}
+
+html[data-era="swiss"] main img {
+  border-radius: 0px !important;
+  filter: grayscale(100%) contrast(1.08);
+  transition: filter 220ms ease;
+}
+
+html[data-era="swiss"] main img:hover {
+  filter: grayscale(0%) contrast(1);
+}
+
+html[data-era="swiss"] [class*="shadow-"] {
+  box-shadow: none !important;
+}
+
+/* Keep floating Lab UI controls aligned with each era's frame geometry */
+[data-lab-ui="true"] button {
+  font-family: 'Inter', sans-serif;
+}
+
+html[data-era="pixel"] [data-lab-dock="true"],
+html[data-era="pixel"] [data-lab-popover="true"],
+html[data-era="pixel"] button[aria-label="Go to top"] {
+  border-radius: 0px !important;
+  border: 2px solid #f59e0b !important;
+  box-shadow: 4px 4px 0px #1f1b2e !important;
+}
+
+html[data-era="pixel"] [data-lab-dock="true"] button,
+html[data-era="pixel"] [data-lab-popover="true"] button,
+html[data-era="pixel"] header button[data-lab-trigger="true"] {
+  border-radius: 0px !important;
+}
+
+html[data-era="pixel"] header button[data-lab-trigger="true"] {
+  border: 2px solid #1f1b2e !important;
+  box-shadow: 3px 3px 0px #1f1b2e !important;
+}
+
+html[data-era="brutalist"] [data-lab-dock="true"],
+html[data-era="brutalist"] [data-lab-popover="true"],
+html[data-era="brutalist"] button[aria-label="Go to top"] {
+  border-radius: 0px !important;
+  border: 2px solid #111111 !important;
+  box-shadow: 4px 4px 0px #ffe600, 4px 4px 0px 2px #111111 !important;
+}
+
+html[data-era="brutalist"] [data-lab-dock="true"] button,
+html[data-era="brutalist"] [data-lab-popover="true"] button,
+html[data-era="brutalist"] header button[data-lab-trigger="true"] {
+  border-radius: 0px !important;
+}
+
+html[data-era="brutalist"] header button[data-lab-trigger="true"] {
+  border: 2px solid #111111 !important;
+  box-shadow: 3px 3px 0px #111111 !important;
+}
+
+html[data-era="swiss"] [data-lab-dock="true"],
+html[data-era="swiss"] [data-lab-popover="true"],
+html[data-era="swiss"] button[aria-label="Go to top"] {
+  border-radius: 0px !important;
+  border: 1px solid #111111 !important;
+  box-shadow: none !important;
+}
+
+html[data-era="swiss"] [data-lab-dock="true"] button,
+html[data-era="swiss"] [data-lab-popover="true"] button,
+html[data-era="swiss"] header button[data-lab-trigger="true"] {
+  border-radius: 0px !important;
+}
+
+html[data-era="swiss"] header button[data-lab-trigger="true"] {
+  border: 1px solid #111111 !important;
+  box-shadow: none !important;
+}
+
+/* ============================================================================
+   Zero-Gravity placeholder silhouette for fallen elements
+   ============================================================================ */
+.gravity-ghost-source {
+  opacity: 0.14 !important;
+  filter: grayscale(100%) !important;
+  outline: 1px dashed rgba(120, 113, 108, 0.55) !important;
+  outline-offset: -1px;
+  pointer-events: none !important;
+  transition: opacity 260ms ease !important;
+}
