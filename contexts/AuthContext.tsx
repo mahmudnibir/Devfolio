@@ -1,4 +1,5 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
+import { navigateTo } from '../utils/router';
 
 interface AuthContextType {
   isAuthenticated: boolean;
@@ -36,8 +37,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const logout = () => {
     setIsAuthenticated(false);
     sessionStorage.removeItem('portfolio-admin-auth');
-    // Redirect to home after logout
-    window.location.hash = '#';
+    navigateTo('/');
   };
 
   return (

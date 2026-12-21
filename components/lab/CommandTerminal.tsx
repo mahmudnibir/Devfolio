@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo, useContext } from 'react';
+import { navigateTo } from '../../utils/router';
 import {
   Search,
   Terminal as TerminalIcon,
@@ -72,14 +73,7 @@ const INITIAL_TERM_LINES: TermLine[] = [
 ];
 
 function scrollToSection(id: string) {
-  if (window.location.hash.startsWith('#/')) {
-    window.location.hash = '';
-    window.setTimeout(() => {
-      document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
-    }, 120);
-    return;
-  }
-  document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' });
+  navigateTo(id);
 }
 
 const CommandTerminal: React.FC = () => {
@@ -300,7 +294,7 @@ const CommandTerminal: React.FC = () => {
         run: () => {
           closePalette();
           if (p.caseStudy) {
-            window.location.hash = `#/projects/${p.slug}`;
+            navigateTo(`/projects/${p.slug}`);
           } else {
             scrollToSection('#projects');
           }
@@ -314,7 +308,7 @@ const CommandTerminal: React.FC = () => {
         icon: <BookOpen className="w-4 h-4 text-blue-300" />,
         run: () => {
           closePalette();
-          window.location.hash = `#/blog/${post.slug}`;
+          navigateTo(`/blog/${post.slug}`);
         },
       })),
     ];
@@ -533,7 +527,7 @@ const CommandTerminal: React.FC = () => {
       );
       if (proj && arg) {
         closePalette();
-        window.location.hash = proj.caseStudy ? `#/projects/${proj.slug}` : '#projects';
+        navigateTo(proj.caseStudy ? `/projects/${proj.slug}` : '#projects');
         return;
       }
       const post = data.blogPosts.find(
@@ -541,7 +535,7 @@ const CommandTerminal: React.FC = () => {
       );
       if (post && arg) {
         closePalette();
-        window.location.hash = `#/blog/${post.slug}`;
+        navigateTo(`/blog/${post.slug}`);
         return;
       }
       pushLines([{ kind: 'error', text: `open: "${arg || '(empty)'}" not found. Try: open projects, open e-commerce` }]);

@@ -428,6 +428,145 @@ app.get('/api/github/projects', async (_req: Request, res: Response) => {
   }
 });
 
+// 5. Cached GitHub Profile & Mastery Proxy (@mahmudnibir)
+interface CachedGitHubProfile {
+  login: string;
+  name: string;
+  company: string;
+  location: string;
+  bio: string;
+  email: string;
+  avatarUrl: string;
+  githubUrl: string;
+  websiteUrl: string;
+  facebookUrl: string;
+  fiverrUrl: string;
+  memberSince: string;
+  publicRepos: number;
+  originalRepos: number;
+  liveApps: number;
+  followers: number;
+  totalStars: number;
+  languages: Array<{ name: string; repos: number; stars: number }>;
+  topStarred: Array<{ name: string; stars: number; language: string; url: string; liveUrl?: string }>;
+}
+
+let githubProfileCache: { profile: CachedGitHubProfile; fetchedAt: number } | null = null;
+
+app.get('/api/github/profile', async (_req: Request, res: Response) => {
+  const now = Date.now();
+  if (githubProfileCache && now - githubProfileCache.fetchedAt < GITHUB_CACHE_TTL_MS) {
+    res.json({ profile: githubProfileCache.profile, cached: true });
+    return;
+  }
+
+  try {
+    const ghHeaders = {
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'nibir-portfolio',
+    };
+    const [userRes, reposRes, socialRes] = await Promise.all([
+      fetch(`https://api.github.com/users/${encodeURIComponent(GITHUB_USERNAME)}`, {
+        headers: ghHeaders,
+        signal: AbortSignal.timeout(8000),
+      }),
+      fetch(
+        `https://api.github.com/users/${encodeURIComponent(GITHUB_USERNAME)}/repos?per_page=100&type=public&sort=updated`,
+        { headers: ghHeaders, signal: AbortSignal.timeout(8000) }
+      ),
+      fetch(`https://api.github.com/users/${encodeURIComponent(GITHUB_USERNAME)}/social_accounts`, {
+        headers: ghHeaders,
+        signal: AbortSignal.timeout(8000),
+      }),
+    ]);
+
+    if (!userRes.ok || !reposRes.ok) {
+      if (githubProfileCache) {
+        res.json({ profile: githubProfileCache.profile, cached: true });
+        return;
+      }
+      res.status(502).json({ error: 'Unable to fetch GitHub profile right now.' });
+      return;
+    }
+
+    const user = (await userRes.json()) as Record<string, unknown>;
+    const repos = (await reposRes.json()) as Array<Record<string, unknown>>;
+    const socials = socialRes.ok ? ((await socialRes.json()) as Array<Record<string, unknown>>) : [];
+
+    const own = Array.isArray(repos) ? repos.filter((r) => !r?.fork) : [];
+    const langMap = new Map<string, { repos: number; stars: number }>();
+    let totalStars = 0;
+    let liveApps = 0;
+
+    for (const r of own) {
+      const stars = typeof r?.stargazers_count === 'number' ? r.stargazers_count : 0;
+      totalStars += stars;
+      if (normalizeSafeUrl(r?.homepage)) liveApps += 1;
+      const lang = sanitizeText(r?.language, 40);
+      if (lang) {
+        const cur = langMap.get(lang) || { repos: 0, stars: 0 };
+        langMap.set(lang, { repos: cur.repos + 1, stars: cur.stars + stars });
+      }
+    }
+
+    const languages = Array.from(langMap.entries())
+      .map(([name, info]) => ({ name, repos: info.repos, stars: info.stars }))
+      .sort((a, b) => b.repos - a.repos || b.stars - a.stars);
+
+    const topStarred = [...own]
+      .filter((r) => sanitizeText(r?.name, 100) !== GITHUB_USERNAME)
+      .sort((a, b) => {
+        const sa = typeof a?.stargazers_count === 'number' ? a.stargazers_count : 0;
+        const sb = typeof b?.stargazers_count === 'number' ? b.stargazers_count : 0;
+        return sb - sa;
+      })
+      .slice(0, 7)
+      .map((r) => ({
+        name: sanitizeText(r?.name, 100),
+        stars: typeof r?.stargazers_count === 'number' ? r.stargazers_count : 0,
+        language: sanitizeText(r?.language, 40) || 'Web',
+        url: normalizeSafeUrl(r?.html_url),
+        liveUrl: normalizeSafeUrl(r?.homepage) || undefined,
+      }));
+
+    const facebookSocial = socials.find((s) => String(s?.url || '').includes('facebook.com'));
+    const fiverrSocial = socials.find((s) => String(s?.url || '').includes('fiverr.com'));
+    const createdAt = sanitizeText(user?.created_at, 20);
+
+    const profile: CachedGitHubProfile = {
+      login: sanitizeText(user?.login, 60) || GITHUB_USERNAME,
+      name: sanitizeText(user?.name, 100) || 'Nibir Mahmud',
+      company: sanitizeText(user?.company, 100) || 'Niviron Labs',
+      location: sanitizeText(user?.location, 100) || 'Rangpur, Bangladesh',
+      bio: sanitizeText(user?.bio, 200) || 'Techy | Game Dev | Student',
+      email: 'nibirbbkr@gmail.com',
+      avatarUrl: normalizeSafeUrl(user?.avatar_url),
+      githubUrl: normalizeSafeUrl(user?.html_url) || `https://github.com/${GITHUB_USERNAME}`,
+      websiteUrl: normalizeSafeUrl(user?.blog) || 'https://nibirmahmud.me/',
+      facebookUrl: normalizeSafeUrl(facebookSocial?.url) || 'https://www.facebook.com/devnibir',
+      fiverrUrl: normalizeSafeUrl(fiverrSocial?.url) || 'https://www.fiverr.com/codepythonics',
+      memberSince: createdAt ? createdAt.slice(0, 4) : '2024',
+      publicRepos: typeof user?.public_repos === 'number' ? user.public_repos : own.length,
+      originalRepos: own.length,
+      liveApps,
+      followers: typeof user?.followers === 'number' ? user.followers : 0,
+      totalStars,
+      languages,
+      topStarred,
+    };
+
+    githubProfileCache = { profile, fetchedAt: now };
+    res.json({ profile, cached: false });
+  } catch (error) {
+    console.error('Error fetching GitHub profile:', error);
+    if (githubProfileCache) {
+      res.json({ profile: githubProfileCache.profile, cached: true });
+      return;
+    }
+    res.status(502).json({ error: 'Unable to reach GitHub right now.' });
+  }
+});
+
 // Return 404 JSON for unknown API routes
 app.all(/^\/api\/.*/, (_req: Request, res: Response) => {
   res.status(404).json({ error: 'API endpoint not found.' });
@@ -435,6 +574,31 @@ app.all(/^\/api\/.*/, (_req: Request, res: Response) => {
 
 const DEFAULT_OG_ORIGIN = 'https://ais-pre-ms2a6xhsjf7nijpfslbvrq-10952165035.asia-southeast1.run.app';
 const SAFE_HOST_RE = /^[a-zA-Z0-9.-]+(?::\d{1,5})?$/;
+
+function isKnownSpaPath(rawPath: string): boolean {
+  const clean = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') : rawPath;
+  if (clean === '/' || clean === '/index.html') return true;
+  if (clean === '/blog' || clean === '/projects' || clean === '/admin') return true;
+  if (/^\/blog\/[^/]+$/.test(clean)) return true;
+  if (/^\/projects\/[^/]+$/.test(clean)) return true;
+  if (clean.startsWith('/admin/')) return true;
+  return false;
+}
+
+function isDevInternalOrAsset(rawPath: string): boolean {
+  return (
+    rawPath.startsWith('/@') ||
+    rawPath.startsWith('/src/') ||
+    rawPath.startsWith('/node_modules/') ||
+    rawPath.startsWith('/components/') ||
+    rawPath.startsWith('/contexts/') ||
+    rawPath.startsWith('/data/') ||
+    rawPath.startsWith('/services/') ||
+    rawPath.startsWith('/styles/') ||
+    rawPath.startsWith('/utils/') ||
+    rawPath.includes('.')
+  );
+}
 
 function resolvePublicOrigin(req: Request): string {
   const forwardedProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase();
@@ -477,12 +641,20 @@ async function startServer(): Promise<void> {
       appType: 'spa',
     });
 
-    app.get(['/', '/index.html'], async (req: Request, res: Response, next) => {
+    app.get(/.*/, async (req: Request, res: Response, next) => {
+      if (isDevInternalOrAsset(req.path)) {
+        next();
+        return;
+      }
       try {
         const indexPath = path.resolve(__dirname, 'index.html');
         const rawHtml = fs.readFileSync(indexPath, 'utf-8');
         const transformed = await vite.transformIndexHtml(req.originalUrl, rawHtml);
-        res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8').send(injectSocialOrigin(transformed, req));
+        const status = isKnownSpaPath(req.path) ? 200 : 404;
+        res
+          .status(status)
+          .setHeader('Content-Type', 'text/html; charset=utf-8')
+          .send(injectSocialOrigin(transformed, req));
       } catch (err) {
         next(err);
       }
@@ -494,7 +666,11 @@ async function startServer(): Promise<void> {
     const indexHtml = fs.readFileSync(path.join(distPath, 'index.html'), 'utf-8');
     app.use(express.static(distPath, { index: false }));
     app.get(/.*/, (req: Request, res: Response) => {
-      res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8').send(injectSocialOrigin(indexHtml, req));
+      const status = isKnownSpaPath(req.path) ? 200 : 404;
+      res
+        .status(status)
+        .setHeader('Content-Type', 'text/html; charset=utf-8')
+        .send(injectSocialOrigin(indexHtml, req));
     });
   }
 

@@ -1,7 +1,6 @@
-
-
 import { PortfolioData } from '../types';
 import { slugify } from '../utils/slugify';
+import { INITIAL_GITHUB_PROFILE } from './githubProfile';
 import projEcommerceImg from '../src/assets/images/proj_ecommerce_pixel_1797852883936.jpg';
 import projChatImg from '../src/assets/images/proj_chat_pixel_1797852884551.jpg';
 import projDatavizImg from '../src/assets/images/proj_dataviz_pixel_1797852885033.jpg';
@@ -11,308 +10,470 @@ import blogTypescriptImg from '../src/assets/images/blog_typescript_pixel_179785
 
 const blogPostsRaw = [
   {
-    title: 'Demystifying React Hooks: A Deep Dive',
-    summary: 'Explore the power and flexibility of React Hooks, from useState to creating your own custom hooks for cleaner, more reusable logic.',
-    content: `### Understanding the Core Hooks
+    title: 'Building ImageDiet: Local-First Bulk Image Optimization in the Browser',
+    summary:
+      'How I designed a fast, privacy-friendly browser tool to resize, compress, and convert images in bulk without uploading files to any server.',
+    content: `When you need to shrink twenty screenshots before uploading them to a site, most online compressors force you through slow uploads, file limits, and ads. I built **[ImageDiet](https://imgdiet.vercel.app/)** ([source on GitHub](https://github.com/mahmudnibir/ImageDiet)) to handle bulk optimization directly inside the browser.
 
-- **useState**: The most fundamental hook, allowing you to add state to functional components.
-- **useEffect**: Lets you perform side effects in your components, such as data fetching or subscriptions.
-- **useContext**: Provides a way to pass data through the component tree without having to pass props down manually at every level.
+### Why Local-First Wins
 
-### Building Custom Hooks
+Processing images on the client eliminates upload latency and keeps private screenshots on the user's device:
 
-One of the most powerful features of Hooks is the ability to create your own. This allows you to extract component logic into reusable functions.
+- **Zero backend cost:** Static hosting on Vercel handles traffic effortlessly.
+- **Instant feedback:** Adjusting compression quality updates outputs in real time.
+- **Batch workflow:** Drop multiple images at once, tweak target dimensions or format, and export them together.
+
+### Core Browser Primitives
+
+Modern browsers already include fast image decoding and encoding primitives:
+
+1. **\`createImageBitmap()\`** decodes dropped files off the main thread.
+2. **HTML5 Canvas** scales dimensions cleanly with configurable smoothing.
+3. **\`canvas.toBlob(callback, 'image/webp', quality)\`** generates compressed WebP or JPEG blobs locally.
+
+### What I Learned
+
+Handling large batches teaches you quickly to release object URLs with \`URL.revokeObjectURL()\` after downloads and to process queues gracefully so the tab stays responsive even on older hardware.`,
+    tags: ['JavaScript', 'Web Performance', 'Tools'],
+    imageUrl: blogReactImg,
+    publishedDate: 'December 12, 2026',
+  },
+  {
+    title: 'Inside 2048 & Yahtzee: Crisp Browser Games Without Heavy Engines',
+    summary:
+      'Lessons from building responsive puzzle and dice games in vanilla HTML and JavaScript — state modeling, win detection, and tactile feedback.',
+    content: `My most-starred web project on GitHub is a responsive rebuild of **[2048](https://mahmudnibir.github.io/2048/)** (22★), followed closely by **[Yahtzee](https://mahmudnibir.github.io/Yahtzee/)** (4★). Neither uses a giant game engine — just clean state, CSS grid layout, and tight input handling.
+
+### Separate State From Rendering
+
+The fastest way to introduce bugs in a puzzle game is storing game truth inside DOM elements. Keeping a plain data structure makes every move predictable:
 
 \`\`\`javascript
-function useWindowSize() {
-  const [size, setSize] = useState([window.innerWidth, window.innerHeight]);
-  useEffect(() => {
-    const handleResize = () => setSize([window.innerWidth, window.innerHeight]);
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-  return size;
+// Slide and merge a single 2048 row from left to right
+function slideRow(row) {
+  const compact = row.filter(Boolean);
+  for (let i = 0; i < compact.length - 1; i++) {
+    if (compact[i] === compact[i + 1]) {
+      compact[i] *= 2;
+      compact[i + 1] = 0;
+    }
+  }
+  const merged = compact.filter(Boolean);
+  while (merged.length < 4) merged.push(0);
+  return merged;
 }
 \`\`\`
-`,
-    tags: ['React', 'JavaScript', 'Frontend'],
-    imageUrl: blogReactImg,
-    publishedDate: 'October 26, 2023',
+
+### Scoring & Mobile Feel
+
+- **Support keyboard and swipe:** Desktop players expect arrow keys; phone players expect clean touch gestures without accidental page scrolling.
+- **Keep rules pure:** In Yahtzee, isolating category score calculators (Full House, Straights, Chance) keeps solo and local multiplayer scoring deterministic and easy to test.
+- **Zero-wait deploys:** Shipping pure static builds via GitHub Pages makes testing on any phone instant.
+
+You can explore both live demos or browse the code in [2048](https://github.com/mahmudnibir/2048) and [Yahtzee](https://github.com/mahmudnibir/Yahtzee).`,
+    tags: ['JavaScript', 'HTML', 'Game Dev'],
+    imageUrl: projDatavizImg,
+    publishedDate: 'November 24, 2026',
   },
   {
-    title: 'The Art of Type-Safe Code with TypeScript',
-    summary: 'Learn how adopting TypeScript can drastically improve your code quality, reduce bugs, and enhance team collaboration in large-scale projects.',
-    content: `TypeScript, a superset of JavaScript, brings static typing to the language. This simple addition has profound effects on large-scale applications.
+    title: 'Cognify: Precision Video Controls Inside a Chrome Extension',
+    summary:
+      'Building a lightweight browser extension with a custom speed dial and real-time audio/video controls across modern streaming sites.',
+    content: `Watching technical tutorials often calls for finer playback speed control than the built-in 1.25x or 1.5x presets. That annoyance led to **[Cognify](https://mahmudnibir.github.io/Cognify/)** ([GitHub](https://github.com/mahmudnibir/Cognify)), a Chrome extension built with JavaScript that puts precision playback controls right in the toolbar.
 
-*   **Catch Errors Early**: Find type-related errors at compile time, not in production.
-*   **Improved Readability**: Types serve as documentation, making code easier to understand.
-*   **Better Tooling**: Enjoy superior autocompletion, refactoring, and navigation in your editor.`,
-    tags: ['TypeScript', 'Best Practices'],
+### Why Extensions Are Tricky
+
+Unlike a regular web app where you own the page, an extension operates across dynamic third-party DOMs:
+
+- **Single-page apps swap videos dynamically:** Content scripts need to locate the active \`<video>\` element reliably rather than caching one stale reference on page load.
+- **Popup-to-tab messaging:** Keeping UI changes synced between the popup control panel and the active tab requires clean message passing and fallback defaults.
+- **Small memory footprint:** Every extra listener affects every tab the user opens, so keeping the script lean matters.
+
+### Practical Takeaways
+
+1. Clamp playback rates safely and persist user preferences in extension storage.
+2. Provide keyboard-friendly adjustments so learners never have to leave full screen.
+3. Build a clear landing page so people can inspect permissions and features before installing.`,
+    tags: ['JavaScript', 'Chrome Extension', 'Productivity'],
+    imageUrl: projChatImg,
+    publishedDate: 'November 05, 2026',
+  },
+  {
+    title: 'Probable Mark Predictor: Turning Exam Math Into a Fast TypeScript App',
+    summary:
+      'Designing a clean, zero-guesswork TypeScript calculator that models expected exam scores, skipped questions, and negative marking.',
+    content: `Competitive exams with negative marking make it hard to know whether guessing is worth the risk. I created **[Probable Mark Predictor](https://probable-mark-predictor.vercel.app/)** ([GitHub](https://github.com/mahmudnibir/Probable-mark-predictor)) and its lightweight sibling **[Exam Mark Predictor](https://mahmudnibir.github.io/Exam-Mark-Predictor/)** so students can plug in their numbers and see realistic score ranges immediately.
+
+### Modeling Inputs Clearly With TypeScript
+
+Using strict TypeScript interfaces avoids subtle NaN or string-concatenation bugs when inputs change rapidly:
+
+\`\`\`typescript
+interface ExamInputs {
+  totalQuestions: number;
+  answeredCorrectly: number;
+  answeredWrong: number;
+  marksPerCorrect: number;
+  penaltyPerWrong: number;
+}
+
+function calculateScore(input: ExamInputs): number {
+  const positive = input.answeredCorrectly * input.marksPerCorrect;
+  const penalty = input.answeredWrong * input.penaltyPerWrong;
+  return Number((positive - penalty).toFixed(2));
+}
+\`\`\`
+
+### Designing Student Utilities That Actually Get Used
+
+- **Instant results:** No submit buttons or loading spinners — recalculate on every keystroke.
+- **Guard invalid states:** Prevent attempted counts from exceeding total questions.
+- **Readable mobile layout:** Most students check calculations on their phones right after leaving an exam hall.
+
+Check out the deployed tool at [probable-mark-predictor.vercel.app](https://probable-mark-predictor.vercel.app/).`,
+    tags: ['TypeScript', 'React', 'Tools'],
     imageUrl: blogTypescriptImg,
-    publishedDate: 'September 15, 2023',
+    publishedDate: 'October 14, 2026',
   },
   {
-    title: 'Serverless Architectures on AWS: A Practical Guide',
-    summary: 'A step-by-step guide to building and deploying a scalable, cost-effective serverless application using AWS Lambda, API Gateway, and DynamoDB.',
-    content: `Serverless computing allows you to build and run applications and services without thinking about servers. AWS Lambda is a cornerstone of this paradigm.
+    title: 'Lessons From 21 Python Repos: Games, Steganography & Automation',
+    summary:
+      'A look back at what I learned shipping Pygame shooters, a voice-controlled game, AES image steganography, and practical CLI automation tools.',
+    content: `Python is my largest language footprint on GitHub with **21 original repositories** and over **118 stars**. Shipping small, focused experiments taught me far more than reading documentation alone.
 
-**Key Components:**
-1.  **API Gateway**: Creates a RESTful API endpoint that triggers your Lambda function.
-2.  **AWS Lambda**: Executes your code in response to triggers. You only pay for the compute time you consume.
-3.  **DynamoDB**: A fully managed NoSQL database for storing your application data.
+### Highlights From the Python Shelf
 
-This architecture is highly scalable, resilient, and cost-effective for many use cases.`,
-    tags: ['AWS', 'Serverless', 'Cloud'],
+- **[Scream-game](https://github.com/mahmudnibir/Scream-game) (9★):** A voice-based game where microphone volume directly drives how high the player jumps.
+- **[shooting-game](https://github.com/mahmudnibir/shooting-game) (10★) & [Forscape-Game](https://github.com/mahmudnibir/Forscape-Game) (8★):** 2D Pygame projects covering collision math, level loops, collectibles, and state resets.
+- **[HiddenMessage](https://github.com/mahmudnibir/HiddenMessage) (8★):** Combines LSB image steganography with AES encryption to hide encrypted messages inside pixels.
+- **[CleanUpFollowing](https://github.com/mahmudnibir/CleanUpFollowing) (10★):** A practical automation script for auditing and managing GitHub following lists.
+
+### What Shipping Often Teaches
+
+1. **Start small, finish completely:** A playable 2D level with a score counter beats an unfinished engine.
+2. **Automate boring chores:** Scripts like \`CleanUpFollowing\` and \`YT-Playlist-Downloader\` double as daily tools and learning sandboxes.
+3. **Move smoothly to the web:** Concepts from Python game loops translate straight into TypeScript state machines and interactive browser tools.
+
+Browse the full collection anytime on [github.com/mahmudnibir](https://github.com/mahmudnibir).`,
+    tags: ['Python', 'Pygame', 'Automation'],
     imageUrl: projCloudImg,
-    publishedDate: 'August 02, 2023',
+    publishedDate: 'September 28, 2026',
   },
 ];
 
 export const seedData: PortfolioData = {
+  // Featured real repositories with full case studies (used by Skill Tree, Command Palette, Character Sheet, and /projects/:slug)
   projects: [
-     {
-      id: 'proj-1',
-      slug: 'e-commerce-platform',
-      title: 'E-Commerce Platform',
-      description: 'A full-featured e-commerce site with product listings, a shopping cart, and a secure checkout process, built with a modern MERN stack.',
-      tags: ['React', 'Node.js', 'Express', 'MongoDB', 'Stripe'],
-      imageUrl: projEcommerceImg,
-      liveUrl: '#',
-      repoUrl: '#',
-      iframeUrl: 'https://react-shopping-cart-seven-lovat.vercel.app/',
-      displayType: 'live-preview',
-      caseStudy: {
-        problem: "Independent online retailers needed a cost-effective, scalable, and easy-to-manage platform to sell their products without relying on large marketplaces that charge high fees.",
-        process: "The development process followed an agile methodology. We started with user stories and wireframes, followed by a component-based design in React. The backend was built as a RESTful API using Node.js and Express, connected to a flexible MongoDB database. Stripe was integrated for its robust and secure payment processing capabilities.",
-        challenges: "One of the main challenges was designing a database schema that could handle diverse product variations (like size and color) without sacrificing performance. Another challenge was ensuring the checkout process was both highly secure (PCI compliant) and user-friendly to minimize cart abandonment.",
-        solution: "The final product is a multi-tenant e-commerce platform that allows sellers to sign up and create their own storefront. Key features include a seller dashboard for inventory management, a customer-facing site with real-time product search, and a secure, seamless checkout flow. The MERN stack provided the flexibility and performance needed to meet the project's goals."
-      }
-    },
     {
-      id: 'proj-2',
-      slug: 'ai-chat-application',
-      title: 'AI Chat Application',
-      description: 'A real-time chat application powered by AI, allowing users to have natural conversations with an AI assistant.',
-      tags: ['Next.js', 'TypeScript', 'AI API', 'Tailwind CSS'],
-      imageUrl: projChatImg,
-      repoUrl: '#',
-      displayType: 'image',
-    },
-    {
-      id: 'proj-3',
-      slug: 'data-visualization-dashboard',
-      title: 'Data Visualization Dashboard',
-      description: 'An interactive dashboard for visualizing complex datasets using D3.js and React, featuring various chart types and filtering options.',
-      tags: ['React', 'D3.js', 'Python', 'Flask'],
+      id: 'proj-2048',
+      slug: '2048',
+      title: '2048 Web Game',
+      description:
+        'A modern, responsive web-based version of the classic 2048 sliding puzzle game — my most-starred public repo on GitHub (22★).',
+      tags: ['HTML', 'CSS', 'JavaScript', 'Game Dev'],
       imageUrl: projDatavizImg,
-      liveUrl: '#',
-      repoUrl: '#',
-      displayType: 'live-demo',
+      liveUrl: 'https://mahmudnibir.github.io/2048/',
+      repoUrl: 'https://github.com/mahmudnibir/2048',
+      stars: 22,
+      language: 'HTML',
+      isGitHub: true,
+      caseStudy: {
+        problem:
+          'Many browser versions of 2048 feel cluttered with ads, lag on mobile touch gestures, or break layout on smaller viewports.',
+        process:
+          'Modeled the 4x4 grid as a pure state matrix, separated row-merge math from DOM updates, and tuned keyboard arrow and mobile swipe input listeners.',
+        challenges:
+          'Preventing double-merges in a single swipe, detecting valid moves accurately to trigger game-over only when stuck, and keeping animations crisp without frame drops.',
+        solution:
+          'Shipped a lightweight, zero-dependency static build deployed on GitHub Pages that loads instantly on both desktop and mobile browsers and has earned 22 GitHub stars.',
+      },
     },
     {
-      id: 'proj-4',
-      slug: 'cloud-file-storage',
-      title: 'Cloud File Storage Service',
-      description: 'A serverless file storage application using AWS S3 and Lambda for secure and scalable file uploads and management.',
-      tags: ['AWS S3', 'Lambda', 'React'],
+      id: 'proj-imagediet',
+      slug: 'imagediet',
+      title: 'ImageDiet',
+      description:
+        'A local-first browser tool for bulk image optimization — resize, compress, and convert batches right on your device.',
+      tags: ['JavaScript', 'Canvas API', 'Web Performance'],
+      imageUrl: projEcommerceImg,
+      liveUrl: 'https://imgdiet.vercel.app/',
+      repoUrl: 'https://github.com/mahmudnibir/ImageDiet',
+      stars: 0,
+      language: 'JavaScript',
+      isGitHub: true,
+      caseStudy: {
+        problem:
+          'Compressing multiple images before publishing usually means slow server uploads, strict file caps, and privacy concerns.',
+        process:
+          'Built a client-side pipeline using browser decoding APIs, HTML5 Canvas resizing, and configurable WebP/JPEG blob encoding deployed cleanly on Vercel.',
+        challenges:
+          'Keeping the UI responsive during large image queues and avoiding memory leaks when generating preview URLs for dozens of files.',
+        solution:
+          'Delivered a fast local-first workflow where images never leave the browser, giving instant visual previews and clean batch exports.',
+      },
+    },
+    {
+      id: 'proj-cognify',
+      slug: 'cognify',
+      title: 'Cognify',
+      description:
+        'Chrome extension for total video control — precision speed dial and streamlined playback controls for learners and power users.',
+      tags: ['JavaScript', 'Chrome Extension', 'Productivity'],
+      imageUrl: projChatImg,
+      liveUrl: 'https://mahmudnibir.github.io/Cognify/',
+      repoUrl: 'https://github.com/mahmudnibir/Cognify',
+      stars: 4,
+      language: 'JavaScript',
+      isGitHub: true,
+      caseStudy: {
+        problem:
+          'Default video players only offer coarse speed steps, making it frustrating to dial in comfortable playback speeds for long tutorials and lectures.',
+        process:
+          'Structured a lean popup interface paired with content scripts that detect active video elements and apply real-time playback settings cleanly.',
+        challenges:
+          'Handling single-page video navigation where `<video>` elements are replaced dynamically without full page reloads.',
+        solution:
+          'Published a responsive extension with a clean companion landing page on GitHub Pages for quick onboarding and documentation.',
+      },
+    },
+    {
+      id: 'proj-mark-predictor',
+      slug: 'probable-mark-predictor',
+      title: 'Probable Mark Predictor',
+      description:
+        'Estimate your expected exam score, skipped questions, and success rate with negative marking factored in automatically.',
+      tags: ['TypeScript', 'React', 'Education'],
       imageUrl: projCloudImg,
-      repoUrl: '#',
-      displayType: 'image',
+      liveUrl: 'https://probable-mark-predictor.vercel.app/',
+      repoUrl: 'https://github.com/mahmudnibir/Probable-mark-predictor',
+      stars: 0,
+      language: 'TypeScript',
+      isGitHub: true,
+      caseStudy: {
+        problem:
+          'Students preparing for MCQ exams with negative marking struggle to model how skipped questions and accuracy impact final scores.',
+        process:
+          'Designed strict TypeScript input validation and live reactive calculations so every change updates projected score and success rate instantaneously.',
+        challenges:
+          'Preventing impossible input combinations (like answered + skipped exceeding total questions) while keeping the form effortless on mobile.',
+        solution:
+          'Deployed a crisp, fast web utility on Vercel tailored for quick post-exam score checks and test-strategy planning.',
+      },
+    },
+    {
+      id: 'proj-yahtzee',
+      slug: 'yahtzee',
+      title: 'Yahtzee',
+      description:
+        'A polished browser-based Yahtzee dice game featuring solo play and clean score tracking.',
+      tags: ['JavaScript', 'Game Dev', 'GitHub Pages'],
+      imageUrl: projDatavizImg,
+      liveUrl: 'https://mahmudnibir.github.io/Yahtzee/',
+      repoUrl: 'https://github.com/mahmudnibir/Yahtzee',
+      stars: 4,
+      language: 'JavaScript',
+      isGitHub: true,
+    },
+    {
+      id: 'proj-notepro',
+      slug: 'notepro',
+      title: 'NotePro',
+      description:
+        'A minimalist note-taking web application designed for clean knowledge management and distraction-free writing.',
+      tags: ['TypeScript', 'React', 'Productivity'],
+      imageUrl: projChatImg,
+      liveUrl: 'https://notedelta.vercel.app/',
+      repoUrl: 'https://github.com/mahmudnibir/NotePro',
+      stars: 1,
+      language: 'TypeScript',
+      isGitHub: true,
     },
   ],
   experiences: [
-     {
-      id: 'exp-1',
-      role: 'Senior Frontend Engineer',
-      company: 'Tech Solutions Inc.',
-      period: '2021 - Present',
-      description: 'Leading the development of a new client-facing analytics dashboard.',
+    {
+      id: 'exp-niviron',
+      role: 'Developer & Builder',
+      company: 'Niviron Labs',
+      period: '2024 - Present',
+      description:
+        'Building software products, full-stack web apps, browser extensions, and developer utilities focused on fast UX and practical everyday workflows.',
       tasks: [
-        'Architected and implemented a scalable component library in React and TypeScript.',
-        'Mentored junior developers and conducted code reviews to maintain code quality.',
-        'Collaborated with UX/UI designers to translate wireframes into high-fidelity prototypes.',
-        'Improved application performance by 30% through code splitting and optimization.',
+        'Shipped web apps with TypeScript, React, Next.js, and static deployments on Vercel and GitHub Pages.',
+        'Built browser-first utilities like ImageDiet (bulk optimization), NotePro, TimeDiff, and Probable Mark Predictor.',
+        'Developed Chrome extensions including Cognify for precision video playback control.',
       ],
     },
     {
-      id: 'exp-2',
-      role: 'Software Engineer',
-      company: 'Innovate Co.',
-      period: '2018 - 2021',
-      description: 'Developed and maintained features for a large-scale SaaS application.',
+      id: 'exp-github',
+      role: 'Open-Source & Game Developer',
+      company: 'GitHub (@mahmudnibir)',
+      period: '2024 - Present',
+      description:
+        'Maintaining 57 original public repositories (23 live deployed web apps) across Python, JavaScript, TypeScript, HTML, and C — earning 220+ stars and 1,100+ followers.',
       tasks: [
-        'Built RESTful APIs with Node.js and Express to support new frontend features.',
-        'Managed cloud infrastructure on AWS, utilizing services like EC2 and S3.',
-        'Wrote unit and integration tests to ensure application reliability.',
-        'Participated in an agile development process, contributing to sprint planning and retrospectives.',
+        'Created playable web and desktop games including 2048 (22★), Yahtzee (4★), shooting-game (10★), Scream-game (9★), Square-race-Game (8★), and Forscape-Game (8★).',
+        'Built Python security and automation tools such as HiddenMessage (AES + LSB steganography, 8★) and CleanUpFollowing (10★).',
+        'Documented projects openly so learners and fellow builders can inspect code and run live demos.',
       ],
     },
     {
-      id: 'exp-3',
-      role: 'Junior Web Developer',
-      company: 'Digital Creations',
-      period: '2016 - 2018',
-      description: 'Assisted in building responsive websites and web applications for various clients.',
+      id: 'exp-fiverr',
+      role: 'Freelance Developer',
+      company: 'Fiverr (@codepythonics)',
+      period: 'Ongoing',
+      description:
+        'Available for custom Python automation scripts, responsive web tools, and focused software builds tailored to client needs.',
       tasks: [
-        'Translated mockups from Photoshop and Sketch into responsive HTML and CSS.',
-        'Developed interactive UI components using jQuery and later, vanilla JavaScript.',
-        'Gained foundational knowledge of version control with Git and backend development with PHP.',
+        'Turn concise project specs into working scripts, browser utilities, and clean web interfaces.',
+        'Communicate clearly on scope, delivery milestones, and runnable setup instructions.',
       ],
     },
   ],
+  // Skills & mastery collected from github.com/mahmudnibir repos + README
   skills: [
-    { 
-      id: 'skill-html',
-      name: 'HTML', 
-      iconSource: 'HTML',
-      description: 'The standard markup language for creating web pages and web applications.',
-      details: [
-        'Writing semantic and accessible HTML5.',
-        'Structuring complex layouts and forms.',
-        'Understanding of the DOM and its manipulation.',
-      ]
-    },
-    { 
-      id: 'skill-css',
-      name: 'CSS', 
-      iconSource: 'CSS',
-      description: 'A stylesheet language used for describing the presentation of a document written in HTML.',
-      details: [
-        'Crafting responsive designs with Flexbox and Grid.',
-        'Advanced selectors and pseudo-classes.',
-        'Experience with pre-processors like SASS.',
-        'CSS-in-JS and component styling.',
-      ]
-    },
-    { 
+    // Web & Frontend Branch
+    {
       id: 'skill-js',
-      name: 'JavaScript', 
+      name: 'JavaScript',
       iconSource: 'JavaScript',
-      description: 'The core programming language of the web, enabling interactive and dynamic content.',
+      description:
+        '10 original public repositories (30★) spanning browser games, local-first tools, automation scripts, and Chrome extensions.',
       details: [
-        'Proficient in modern ES6+ syntax and features.',
-        'Asynchronous programming with async/await and Promises.',
-        'DOM manipulation and event handling.',
-        'Object-oriented and functional programming paradigms.',
-      ]
+        'Powers ImageDiet, Yahtzee, Cognify, TimeDiff, and AutoCommitter.',
+        'DOM manipulation, Canvas API, ES6+ modules, and extension messaging.',
+        'Focus on fast, zero-bloat vanilla builds where frameworks are unnecessary.',
+      ],
     },
-    { 
-      id: 'skill-1',
-      name: 'React', 
-      iconSource: 'React',
-      description: 'A JavaScript library for building user interfaces, which I use to create dynamic, fast, and scalable web applications.',
-      details: [
-        'Component-based architecture for reusable and maintainable UI.',
-        'State management with Hooks (useState, useEffect, useContext, etc.).',
-        'Advanced routing with React Router.',
-        'Performance optimization using memoization and code-splitting.'
-      ]
-    },
-    { 
-      id: 'skill-2',
-      name: 'TypeScript', 
+    {
+      id: 'skill-ts',
+      name: 'TypeScript',
       iconSource: 'TypeScript',
-      description: 'A strongly typed superset of JavaScript that enhances code quality and developer productivity.',
+      description:
+        '9 original public repositories (11★) built with strict static types across modern web applications and calculators.',
       details: [
-        'Utilizing static types to catch errors during development.',
-        'Creating complex types, interfaces, and generics for robust data structures.',
-        'Integrating with React to build type-safe components.',
-        'Improving team collaboration with self-documenting code.'
-      ]
+        'Used in Probable Mark Predictor, NotePro, Devfolio, SpoonAIRecipeMaker, and alchemiroll.',
+        'Typed state models, API payloads, and reusable component props.',
+        'Reduces runtime bugs when scaling interactive UI tools.',
+      ],
     },
-    { 
-      id: 'skill-3',
-      name: 'Node.js', 
-      iconSource: 'Node.js',
-      description: 'A JavaScript runtime for building fast and scalable server-side applications.',
+    {
+      id: 'skill-react',
+      name: 'React & Next.js',
+      iconSource: 'React',
+      description:
+        'Primary frontend stack for interactive web applications, dashboards, and live portfolio builds.',
       details: [
-        'Building RESTful APIs and microservices with Express.js.',
-        'Asynchronous programming with Promises and async/await.',
-        'Interacting with databases like MongoDB and PostgreSQL.',
-        'Creating real-time applications using WebSockets.'
-      ]
+        'Component composition with Hooks (useState, useEffect, useMemo, useContext).',
+        'Used across Vercel-deployed apps like NotePro, Devfolio, and prompt-hub.',
+        'Clean URL routing, responsive grids, and accessible interactive states.',
+      ],
     },
-     { 
-      id: 'skill-4',
-      name: 'Tailwind CSS', 
+    {
+      id: 'skill-html',
+      name: 'HTML5 & CSS3',
+      iconSource: 'HTML',
+      description:
+        '8 original public repositories (32★) including my top-starred web project, 2048 (22★), and My-Porfolio (6★).',
+      details: [
+        'Semantic markup, responsive Grid/Flexbox layouts, and custom design themes.',
+        'Powers static web deployments on GitHub Pages with instant load times.',
+        'Accessibility-minded typography, contrast, and keyboard navigation.',
+      ],
+    },
+    {
+      id: 'skill-tailwind',
+      name: 'Tailwind CSS',
       iconSource: 'Tailwind CSS',
-      description: 'A utility-first CSS framework for rapidly building custom user interfaces.',
+      description:
+        'Utility-first styling system used to ship cohesive, responsive layouts across my TypeScript and React projects.',
       details: [
-        'Rapid prototyping and development without leaving the HTML.',
-        'Creating responsive designs with intuitive utility classes.',
-        'Customizing the framework with a `tailwind.config.js` file.',
-        'Optimizing for production by purging unused styles.'
-      ]
+        'Consistent spacing, typography scales, and mobile-first breakpoints.',
+        'Pairs neatly with multi-theme CSS variables and custom visual modes.',
+      ],
     },
-    { 
-      id: 'skill-5',
-      name: 'Python', 
+    // Backend, Python & Systems Branch
+    {
+      id: 'skill-python',
+      name: 'Python',
       iconSource: 'Python',
-      description: 'A versatile programming language used for web development, data analysis, and automation.',
+      description:
+        'Largest language footprint on GitHub: 21 original public repositories and 118+ stars across games, automation, and security.',
       details: [
-        'Building web backends with frameworks like Flask and Django.',
-        'Writing scripts for data processing and task automation.',
-        'Working with libraries like Pandas and NumPy for data analysis.',
-        'Developing serverless functions for cloud infrastructure.'
-      ]
+        'Built shooting-game (10★), CleanUpFollowing (10★), Scream-game (9★), Square-race-Game (8★), HiddenMessage (8★), and Forscape-Game (8★).',
+        'Automation, PyAutoGUI workflows, CLI utilities, and desktop GUIs (PyQt).',
+        'Hands-on exploration with Django, TensorFlow, and Scikit-Learn per GitHub stack.',
+      ],
     },
-    { 
-      id: 'skill-6',
-      name: 'AWS', 
-      iconSource: 'AWS',
-      description: 'Amazon Web Services provides a comprehensive suite of cloud computing services.',
+    {
+      id: 'skill-pygame',
+      name: 'Pygame & Game Dev',
+      iconSource: 'Python',
+      description:
+        'Interactive 2D games across both desktop (Python/Pygame) and browser (HTML5/JS).',
       details: [
-        'Deploying applications on EC2 and managing containers with ECS.',
-        'Utilizing S3 for scalable object storage.',
-        'Building serverless architectures with Lambda and API Gateway.',
-        'Managing databases with RDS and DynamoDB.'
-      ]
+        'Physics loops, collision handling, scoring, audio triggers, and level progression.',
+        'Voice-reactive mechanics in Scream-game and browser puzzle/dice games like 2048 & Yahtzee.',
+      ],
     },
-    { 
-      id: 'skill-7',
-      name: 'Docker', 
-      iconSource: 'Docker',
-      description: 'A platform for developing, shipping, and running applications in containers.',
+    {
+      id: 'skill-c',
+      name: 'C & C++',
+      iconSource: 'Node.js',
+      description:
+        '4 original C repositories (9★) plus C++ foundations listed in my GitHub profile for systems and logic practice.',
       details: [
-        'Containerizing applications for consistent development and production environments.',
-        'Writing Dockerfiles to define application images.',
-        'Orchestrating multi-container applications with Docker Compose.',
-        'Improving CI/CD pipelines with containerized builds.'
-      ]
+        'Core programming notes, memory fundamentals, and algorithmic problem solving.',
+        'Also familiar with Java (1 public repo, 4★), Go, PHP, and SQL.',
+      ],
     },
-    { 
+    {
+      id: 'skill-node',
+      name: 'Node.js & APIs',
+      iconSource: 'Node.js',
+      description:
+        'Server-side runtime for Express API proxies, cached data endpoints, and build tooling.',
+      details: [
+        'Powers live GitHub API proxying and server-side route handling in this portfolio.',
+        'REST endpoints, safe URL validation, and environment-based configuration.',
+      ],
+    },
+    // Tooling & Platforms Branch
+    {
       id: 'skill-git',
-      name: 'Git', 
+      name: 'Git & GitHub',
       iconSource: 'Git',
-      description: 'A distributed version control system for tracking changes in source code during software development.',
+      description:
+        'Active open-source workflow across 61 public repositories (57 original), 1,134 followers, and 220+ stars since 2024.',
       details: [
-        'Managing complex branching and merging workflows.',
-        'Collaborating with teams using platforms like GitHub and GitLab.',
-        'Interactive rebasing for a clean project history.',
-        'Resolving merge conflicts and using git bisect to find bugs.',
-      ]
+        'Repository hygiene, README showcases, GitHub Pages deploys, and automation scripts.',
+        'Built CleanUpFollowing and AutoCommitter around Git/GitHub workflows.',
+      ],
+    },
+    {
+      id: 'skill-docker',
+      name: 'Docker & Linux/Bash',
+      iconSource: 'Docker',
+      description:
+        'Containerization, scripting, and automation tooling listed in my GitHub DevOps stack.',
+      details: [
+        'Bash/Batchfile/AutoHotkey automation (e.g., DeleteTemp 5★ and AutoHotkey scripts).',
+        'Reproducible local dev environments and PostgreSQL/SQL foundations.',
+      ],
+    },
+    {
+      id: 'skill-deploy',
+      name: 'Vercel & GitHub Pages',
+      iconSource: 'AWS',
+      description:
+        '23 live deployed web apps hosted cleanly on Vercel, Netlify, and GitHub Pages.',
+      details: [
+        'Zero-config static and SPA deployments for tools, portfolios, and browser games.',
+        'Custom domains (nibirmahmud.me) and social preview metadata setup.',
+      ],
     },
   ],
-  testimonials: [
-    {
-      id: 'test-1',
-      quote: "Nibir is a phenomenal engineer. Their ability to tackle complex problems with elegant solutions is second to none. A true asset to any team.",
-      author: "Jane Smith",
-      title: "Lead Engineer at Tech Solutions Inc."
-    },
-    {
-      id: 'test-2',
-      quote: "Working with Nibir was a fantastic experience. Their attention to detail and commitment to quality are truly impressive. They always go the extra mile.",
-      author: "John Davis",
-      title: "Product Manager at Innovate Co."
-    },
-    {
-      id: 'test-3',
-      quote: "I was consistently impressed by Nibir's passion for learning and their ability to quickly master new technologies. A dedicated and resourceful developer.",
-      author: "Emily White",
-      title: "Senior Developer at Digital Creations"
-    },
-  ],
+  // Intentionally empty — no fabricated quotes or fake reviewer names
+  testimonials: [],
   blogPosts: blogPostsRaw.map((post, index) => ({
     ...post,
     id: `blog-${index + 1}`,
@@ -322,63 +483,60 @@ export const seedData: PortfolioData = {
     hero: {
       greeting: "Hi, my name is",
       name: "Nibir Mahmud.",
-      title: "I build things for the web.",
-      subtitle: "I'm a software engineer specializing in building (and occasionally designing) exceptional digital experiences. Currently, I'm focused on building accessible, human-centered products and exploring the world of AI."
+      title: "I build apps, tools & games.",
+      subtitle:
+        "Software enthusiast, game developer, and student from Rangpur, Bangladesh — building web apps, browser extensions, Python automation tools, and interactive games at Niviron Labs.",
     },
     about: {
-      p1: "Hello! I'm Nibir, a software engineer with a passion for creating dynamic and intuitive web applications. My journey into tech started with a simple \"Hello World\" and has since grown into a full-fledged career focused on continuous learning and building impactful solutions.",
-      p2: "I thrive on turning complex problems into simple, beautiful, and intuitive designs. I love the challenge of building scalable architecture, optimizing performance, and ensuring a seamless user experience.",
-      story: "Beyond the screen, one of my most memorable experiences was spending a month hiking the Appalachian Trail. It taught me the importance of perseverance and breaking down monumental tasks into manageable steps. This mindset of patience and persistence is something I bring to every project I work on.",
-      profileImageUrl: "https://avatars.githubusercontent.com/u/172995143?v=4"
+      p1: "I'm Nibir Mahmud, a programming enthusiast and student from Rangpur, Bangladesh. I build software products, practical developer utilities, browser extensions, and games — both on the web and with Python.",
+      p2: "Across GitHub (@mahmudnibir), I've published 57 original open-source repositories — including 23 live deployed web apps — spanning Python/Pygame games, TypeScript & React tools, Chrome extensions, and automation scripts, earning 220+ stars and 1,100+ followers.",
+      story:
+        "Some of my favorite learning moments came from small, slightly unconventional experiments: building a voice-controlled jump game (Scream-game), hiding AES-encrypted notes inside pixels (HiddenMessage), tuning playback speeds in Cognify, and refining a crisp browser 2048 that became my most-starred project.",
+      profileImageUrl: INITIAL_GITHUB_PROFILE.avatarUrl,
     },
     contact: {
-      email: "hello@nibir.dev",
-      github: "https://github.com/nibir-mahmud",
-      linkedin: "https://linkedin.com/in/nibir-mahmud",
-      fiverr: "https://fiverr.com/codepythonics"
-    }
+      email: INITIAL_GITHUB_PROFILE.email,
+      github: INITIAL_GITHUB_PROFILE.githubUrl,
+      linkedin: '',
+      facebook: INITIAL_GITHUB_PROFILE.facebookUrl,
+      website: INITIAL_GITHUB_PROFILE.websiteUrl,
+      fiverr: INITIAL_GITHUB_PROFILE.fiverrUrl,
+    },
   },
   visitorData: {
     count: 0,
-    locations: []
+    locations: [],
   },
-  // FIX: Add sample data for the new 'uses' feature.
   usesItems: [
-    {
-      id: 'use-hw-1',
-      name: 'MacBook Pro 16" (M1 Max)',
-      description: 'My primary work machine. The performance is incredible for development and the screen is beautiful.',
-      category: 'Hardware',
-    },
-    {
-      id: 'use-hw-2',
-      name: 'Dell UltraSharp U2721DE Monitor',
-      description: 'A 27-inch 4K monitor that serves as my main display. Great colors and USB-C connectivity.',
-      category: 'Hardware',
-    },
     {
       id: 'use-dt-1',
       name: 'Visual Studio Code',
-      description: "My code editor of choice. It's fast, extensible, and has a fantastic ecosystem of extensions.",
+      description: 'Primary editor for TypeScript, React, Python, and HTML/CSS projects.',
       category: 'Developer Tools',
     },
     {
       id: 'use-dt-2',
-      name: 'iTerm2 with Oh My Zsh',
-      description: 'For my terminal needs. iTerm2 is highly customizable and Zsh with plugins makes me more productive.',
+      name: 'Git & GitHub',
+      description: 'Version control, open-source hosting (61 public repos), and GitHub Pages deployments.',
+      category: 'Developer Tools',
+    },
+    {
+      id: 'use-dt-3',
+      name: 'Python & Pygame',
+      description: 'Go-to stack for 2D game prototypes, automation scripts, and CLI utilities.',
       category: 'Developer Tools',
     },
     {
       id: 'use-sw-1',
-      name: 'Figma',
-      description: 'My go-to tool for UI/UX design, wireframing, and prototyping.',
+      name: 'Vercel & Netlify',
+      description: 'Hosting platforms powering live web apps like ImageDiet, NotePro, TimeDiff, and SpoonAI.',
       category: 'Software',
     },
     {
-      id: 'use-pd-1',
-      name: 'Notion',
-      description: 'I use it for everything: project management, note-taking, and personal organization.',
-      category: 'Productivity',
+      id: 'use-sw-2',
+      name: 'Docker & Bash',
+      description: 'Containers and shell scripting for reproducible dev workflows and automation.',
+      category: 'Software',
     },
   ],
 };

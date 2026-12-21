@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { isAdminPath } from '../utils/router';
 
 export type GravityMode = 'normal' | 'zero' | 'invert';
 export type PaletteTab = 'palette' | 'terminal';
@@ -162,7 +163,7 @@ export const LabProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Global shortcuts: Cmd/Ctrl+K (Palette), ` (Terminal), ? (Secret Lab), G (Gravity), Esc (Close)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (window.location.hash.startsWith('#/admin')) return;
+      if (isAdminPath()) return;
 
       const target = e.target as HTMLElement | null;
       const isEditable =

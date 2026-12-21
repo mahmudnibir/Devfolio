@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { isAdminPath } from '../utils/router';
 import { getViewportMetrics, InspectedElement, ViewportMetrics } from '../utils/xrayInspect';
 
 export type XRayViewMode = 'full' | 'lens';
@@ -117,7 +118,7 @@ export const XRayProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (isEditable) return;
 
       // Ignore on admin route to avoid disrupting CMS editing
-      if (window.location.hash.startsWith('#/admin')) return;
+      if (isAdminPath()) return;
 
       if (e.key === 'x' && !e.metaKey && !e.ctrlKey && !e.altKey) {
         e.preventDefault();

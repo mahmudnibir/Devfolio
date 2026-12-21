@@ -145,6 +145,7 @@ html[data-era="pixel"] main li {
 
 /* Flatten rounded shapes into crisp 0px pixel geometry */
 html[data-era="pixel"] [data-xray-component="ProjectCard"],
+html[data-era="pixel"] [data-xray-component="NotFoundPage"],
 html[data-era="pixel"] #blog article,
 html[data-era="pixel"] #projects .max-w-3xl,
 html[data-era="pixel"] #contact form,
@@ -436,6 +437,7 @@ html[data-era="brutalist"] footer span {
 }
 
 html[data-era="brutalist"] [data-xray-component="ProjectCard"],
+html[data-era="brutalist"] [data-xray-component="NotFoundPage"],
 html[data-era="brutalist"] #blog article,
 html[data-era="brutalist"] #contact form,
 html[data-era="brutalist"] #projects .max-w-3xl,
@@ -567,6 +569,7 @@ html[data-era="swiss"] [class*="border-amber-"] {
 }
 
 html[data-era="swiss"] [data-xray-component="ProjectCard"],
+html[data-era="swiss"] [data-xray-component="NotFoundPage"],
 html[data-era="swiss"] #blog article,
 html[data-era="swiss"] #projects .max-w-3xl,
 html[data-era="swiss"] #contact form,
@@ -711,6 +714,7 @@ html[data-era="pixel"][data-time="sunset"] .bg-cream-100\/50,
 html[data-era="pixel"][data-time="sunset"] .bg-cream-100\/80,
 html[data-era="pixel"][data-time="sunset"] .bg-white,
 html[data-era="pixel"][data-time="sunset"] [data-xray-component="ProjectCard"],
+html[data-era="pixel"][data-time="sunset"] [data-xray-component="NotFoundPage"],
 html[data-era="pixel"][data-time="sunset"] #blog article,
 html[data-era="pixel"][data-time="sunset"] #contact form,
 html[data-era="pixel"][data-time="sunset"] #about .border-dashed,
@@ -771,6 +775,7 @@ html[data-era="pixel"][data-time="night"] .bg-cream-100\/50,
 html[data-era="pixel"][data-time="night"] .bg-cream-100\/80,
 html[data-era="pixel"][data-time="night"] .bg-white,
 html[data-era="pixel"][data-time="night"] [data-xray-component="ProjectCard"],
+html[data-era="pixel"][data-time="night"] [data-xray-component="NotFoundPage"],
 html[data-era="pixel"][data-time="night"] #blog article,
 html[data-era="pixel"][data-time="night"] #projects .max-w-3xl,
 html[data-era="pixel"][data-time="night"] #contact form,

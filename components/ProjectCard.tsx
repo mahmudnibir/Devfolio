@@ -222,7 +222,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onImageClick 
       </div>
 
       {hasCaseStudy && (
-        <Link to={`#/projects/${slug}`} className="absolute inset-0" aria-label={`View case study for ${title}`} />
+        <Link to={`/projects/${slug}`} className="absolute inset-0" aria-label={`View case study for ${title}`} />
       )}
     </article>
   );

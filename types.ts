@@ -78,7 +78,9 @@ export interface EditableContent {
   contact: {
     email: string;
     github: string;
-    linkedin: string;
+    linkedin?: string;
+    facebook?: string;
+    website?: string;
     fiverr: string;
   }
 }

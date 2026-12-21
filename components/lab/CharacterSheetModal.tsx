@@ -1,5 +1,5 @@
 import React, { useContext, useMemo, useEffect } from 'react';
-import { X, Printer, Mail, ExternalLink, Shield, Sword, Cloud, Sparkles } from 'lucide-react';
+import { X, Printer, Mail, ExternalLink, MapPin, Globe, Code2, Gamepad2, Terminal, Rocket } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from '../IconComponents';
 import { DataContext } from '../../contexts/DataContext';
 import { useLab } from '../../contexts/LabContext';
@@ -7,38 +7,43 @@ import { useSound } from '../../contexts/SoundContext';
 
 const CharacterSheetModal: React.FC = () => {
   const { characterSheetOpen, closeCharacterSheet } = useLab();
-  const { data } = useContext(DataContext);
+  const { data, githubProfile } = useContext(DataContext);
   const { play, unlock } = useSound();
 
-  // Derive real RPG attributes dynamically from portfolio records
+  // Derive honest metrics directly from real GitHub repositories & portfolio records
   const stats = useMemo(() => {
-    const allTags = [
-      ...data.projects.flatMap((p) => p.tags),
-      ...data.blogPosts.flatMap((b) => b.tags),
-      ...data.skills.map((s) => s.name),
-    ].map((t) => t.toLowerCase());
+    const langCount = (name: string) =>
+      githubProfile.languages.find((l) => l.name.toLowerCase() === name.toLowerCase())?.repos || 0;
 
-    const countMatches = (keywords: string[]) =>
-      allTags.filter((tag) => keywords.some((kw) => tag.includes(kw))).length;
-
-    const frontendScore = Math.min(98, 52 + countMatches(['react', 'next', 'type', 'tail', 'css', 'html', 'js', 'javascript', 'front']) * 7);
-    const backendScore = Math.min(96, 48 + countMatches(['node', 'express', 'api', 'mongo', 'sql', 'python', 'stripe', 'socket']) * 8);
-    const cloudScore = Math.min(94, 44 + countMatches(['aws', 'cloud', 'docker', 'git', 'serverless', 'deploy', 'ci']) * 10);
-    const shippingScore = Math.min(99, 55 + data.projects.length * 8 + data.experiences.length * 6);
-
-    const level = Math.max(1, data.experiences.length * 3 + data.projects.length * 2 + data.blogPosts.length);
+    const webRepos = langCount('JavaScript') + langCount('TypeScript') + langCount('HTML');
+    const pythonRepos = langCount('Python');
+    const systemsRepos = langCount('C') + langCount('Java') + langCount('Batchfile') + langCount('AutoHotkey');
 
     return {
-      level,
-      xpPercent: Math.min(100, ((data.projects.length * 17 + data.skills.length * 7) % 100) || 72),
       bars: [
-        { label: 'Frontend Craft', value: frontendScore, icon: Sparkles },
-        { label: 'Backend Systems', value: backendScore, icon: Sword },
-        { label: 'Cloud & Tooling', value: cloudScore, icon: Cloud },
-        { label: 'Product Delivery', value: shippingScore, icon: Shield },
+        {
+          label: `Web Apps & Extensions (${webRepos} repos)`,
+          value: Math.min(100, Math.round((webRepos / Math.max(1, githubProfile.originalRepos)) * 100) * 2),
+          icon: Code2,
+        },
+        {
+          label: `Python & Games (${pythonRepos} repos)`,
+          value: Math.min(100, Math.round((pythonRepos / Math.max(1, githubProfile.originalRepos)) * 100) * 2),
+          icon: Gamepad2,
+        },
+        {
+          label: `Systems & Automation (${systemsRepos} repos)`,
+          value: Math.min(100, Math.max(18, systemsRepos * 10)),
+          icon: Terminal,
+        },
+        {
+          label: `Live Deployed (${githubProfile.liveApps}/${githubProfile.originalRepos})`,
+          value: Math.min(100, Math.round((githubProfile.liveApps / Math.max(1, githubProfile.originalRepos)) * 100)),
+          icon: Rocket,
+        },
       ],
     };
-  }, [data]);
+  }, [githubProfile]);
 
   useEffect(() => {
     if (!characterSheetOpen) return;
@@ -73,7 +78,7 @@ const CharacterSheetModal: React.FC = () => {
         {/* Top Action Bar (Hidden when printing) */}
         <div className="no-print flex items-center justify-between gap-3 pb-4 mb-6 border-b-2 border-[#1f1b2e]/15">
           <div className="font-xray-mono text-xs font-semibold uppercase tracking-wider text-amber-800">
-            Character Sheet · Live Résumé
+            Character Sheet · Verified GitHub Résumé
           </div>
           <div className="flex items-center gap-2">
             <button
@@ -119,14 +124,20 @@ const CharacterSheetModal: React.FC = () => {
                 {hero.name}
               </h2>
               <span className="font-xray-mono text-xs font-bold px-2.5 py-0.5 bg-[#1f1b2e] text-amber-300 whitespace-nowrap">
-                LVL {stats.level}
+                @{githubProfile.login}
               </span>
             </div>
-            <p className="text-sm font-semibold text-emerald-800 mt-1">{hero.title}</p>
+            <p className="text-sm font-semibold text-emerald-800 mt-1">
+              {githubProfile.bio} · {githubProfile.company}
+            </p>
             <p className="text-xs text-stone-700 leading-relaxed mt-1.5 max-w-2xl">
               {hero.subtitle}
             </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-3 text-xs text-stone-700">
+              <span className="inline-flex items-center gap-1">
+                <MapPin className="w-3.5 h-3.5" />
+                <span>{githubProfile.location}</span>
+              </span>
               {contact.email && (
                 <a
                   href={`mailto:${contact.email}`}
@@ -147,6 +158,17 @@ const CharacterSheetModal: React.FC = () => {
                   <span>GitHub</span>
                 </a>
               )}
+              {contact.website && (
+                <a
+                  href={contact.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-amber-700 transition-colors"
+                >
+                  <Globe className="w-3.5 h-3.5" />
+                  <span>{contact.website.replace(/^https?:\/\/|\/$/g, '')}</span>
+                </a>
+              )}
               {contact.linkedin && (
                 <a
                   href={contact.linkedin}
@@ -162,11 +184,11 @@ const CharacterSheetModal: React.FC = () => {
           </div>
         </div>
 
-        {/* Attribute Bars + Equipped Skills */}
+        {/* Real GitHub Repository Distribution + Skills */}
         <div className="grid md:grid-cols-2 gap-6 py-6 border-b-2 border-[#1f1b2e]/15">
           <div>
             <h3 className="font-xray-mono text-xs font-bold uppercase tracking-wider text-[#1f1b2e] mb-3">
-              Core Attributes
+              GitHub Focus ({githubProfile.originalRepos} Original Repos · {githubProfile.totalStars} Stars)
             </h3>
             <div className="space-y-3">
               {stats.bars.map((bar) => {
@@ -179,14 +201,11 @@ const CharacterSheetModal: React.FC = () => {
                         <span>{bar.label}</span>
                       </span>
                       <span className="font-xray-mono tabular-nums text-stone-700">
-                        {bar.value}/100
+                        {bar.value}%
                       </span>
                     </div>
                     <div className="w-full h-3 bg-stone-200 border border-[#1f1b2e]">
-                      <div
-                        className="h-full bg-emerald-700"
-                        style={{ width: `${bar.value}%` }}
-                      />
+                      <div className="h-full bg-emerald-700" style={{ width: `${bar.value}%` }} />
                     </div>
                   </div>
                 );
@@ -196,7 +215,7 @@ const CharacterSheetModal: React.FC = () => {
 
           <div>
             <h3 className="font-xray-mono text-xs font-bold uppercase tracking-wider text-[#1f1b2e] mb-3">
-              Equipped Loadout ({data.skills.length})
+              Core Stack ({data.skills.length})
             </h3>
             <div className="flex flex-wrap gap-1.5">
               {data.skills.map((skill) => (
@@ -210,17 +229,19 @@ const CharacterSheetModal: React.FC = () => {
             </div>
             <div className="mt-4 pt-3 border-t border-[#1f1b2e]/15">
               <div className="font-xray-mono text-[10px] uppercase tracking-wider text-stone-600 mb-1">
-                Origin Note
+                Snapshot
               </div>
-              <p className="text-xs leading-relaxed text-stone-700">{about.story}</p>
+              <p className="text-xs leading-relaxed text-stone-700">
+                {githubProfile.publicRepos} public repositories · {githubProfile.liveApps} live deployed apps · {githubProfile.followers} GitHub followers · active since {githubProfile.memberSince}.
+              </p>
             </div>
           </div>
         </div>
 
-        {/* Quest Log (Experience) */}
+        {/* Experience */}
         <div className="py-6 border-b-2 border-[#1f1b2e]/15">
           <h3 className="font-xray-mono text-xs font-bold uppercase tracking-wider text-[#1f1b2e] mb-4">
-            Quest History (Experience)
+            Experience &amp; Open Source
           </h3>
           <div className="space-y-4">
             {data.experiences.map((exp) => (
@@ -246,17 +267,17 @@ const CharacterSheetModal: React.FC = () => {
           </div>
         </div>
 
-        {/* Featured Builds (Projects) */}
+        {/* Selected Projects */}
         <div className="pt-6">
           <h3 className="font-xray-mono text-xs font-bold uppercase tracking-wider text-[#1f1b2e] mb-4">
-            Completed Builds (Selected Projects)
+            Selected Shipped Projects
           </h3>
           <div className="grid sm:grid-cols-2 gap-3">
             {data.projects.map((proj) => (
               <div key={proj.id} className="bg-white border border-[#1f1b2e] p-3.5 flex flex-col">
                 <div className="flex items-start justify-between gap-2">
                   <h4 className="text-sm font-bold text-[#1f1b2e]">{proj.title}</h4>
-                  {proj.liveUrl && proj.liveUrl !== '#' && (
+                  {proj.liveUrl && (
                     <a
                       href={proj.liveUrl}
                       target="_blank"
@@ -288,8 +309,8 @@ const CharacterSheetModal: React.FC = () => {
 
         {/* Print Footer */}
         <div className="mt-6 pt-4 border-t border-[#1f1b2e]/15 flex items-center justify-between font-xray-mono text-[10px] text-stone-600">
-          <span>Generated live from portfolio records</span>
-          <span>XP {stats.xpPercent}% to Level {stats.level + 1}</span>
+          <span>Data synced from github.com/{githubProfile.login}</span>
+          <span>{githubProfile.publicRepos} public repos · {githubProfile.totalStars} stars</span>
         </div>
       </div>
     </div>

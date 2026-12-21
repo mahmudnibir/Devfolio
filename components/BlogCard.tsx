@@ -58,7 +58,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, index }) => {
           ))}
         </div>
         <div className="mt-auto pt-4 border-t border-cream-200">
-          <Link to={`#/blog/${slug}`} className="inline-flex items-center text-amber-600 font-semibold text-sm hover:text-amber-700 transition-all duration-300">
+          <Link to={`/blog/${slug}`} className="inline-flex items-center text-amber-600 font-semibold text-sm hover:text-amber-700 transition-all duration-300">
             Read More
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4 ml-1">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-4.5 0V6.375c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 10.5z" />

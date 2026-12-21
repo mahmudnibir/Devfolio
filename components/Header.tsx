@@ -28,7 +28,6 @@ const Header: React.FC = () => {
         { href: '#projects', label: 'Projects' },
         { href: '#experience', label: 'Experience' },
         { href: '#skills', label: 'Skills' },
-        { href: '#testimonials', label: 'Testimonials' },
         { href: '#blog', label: 'Blog' },
     ];
 
