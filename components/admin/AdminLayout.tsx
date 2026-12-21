@@ -34,9 +34,9 @@ const AdminLayout: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen flex bg-cream-100">
+    <div className="min-h-screen flex flex-col md:flex-row bg-cream-100">
       <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
-      <main className="flex-1 p-6 md:p-10 overflow-y-auto">
+      <main className="flex-1 min-w-0 p-4 sm:p-6 md:p-10 overflow-y-auto">
         {renderContent()}
       </main>
     </div>

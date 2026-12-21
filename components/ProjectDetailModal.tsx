@@ -48,7 +48,7 @@ const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ isOpen, onClose
       <div
         ref={modalRef}
         data-lab-popover="true"
-        className="bg-[#faf4e6] text-[#1f1b2e] border-2 border-[#1f1b2e] rounded-xl w-full max-w-xl mx-auto overflow-hidden"
+        className="bg-[#faf4e6] text-[#1f1b2e] border-2 border-[#1f1b2e] rounded-xl w-full max-w-xl max-h-[90vh] overflow-y-auto custom-scrollbar mx-auto"
         style={{ boxShadow: '6px 6px 0px #1f1b2e' }}
         onClick={(e) => e.stopPropagation()}
         tabIndex={-1}

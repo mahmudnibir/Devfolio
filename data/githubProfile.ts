@@ -9,7 +9,6 @@ export interface GitHubProfileSnapshot {
   githubUrl: string;
   websiteUrl: string;
   facebookUrl: string;
-  fiverrUrl: string;
   memberSince: string;
   publicRepos: number;
   originalRepos: number;
@@ -36,7 +35,6 @@ export const INITIAL_GITHUB_PROFILE: GitHubProfileSnapshot = {
   githubUrl: 'https://github.com/mahmudnibir',
   websiteUrl: 'https://nibirmahmud.me/',
   facebookUrl: 'https://www.facebook.com/devnibir',
-  fiverrUrl: 'https://www.fiverr.com/codepythonics',
   memberSince: '2024',
   publicRepos: 61,
   originalRepos: 57,

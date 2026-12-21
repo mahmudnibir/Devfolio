@@ -59,14 +59,21 @@ function normalizePortfolioData(fetched: PortfolioData): PortfolioData {
     return post;
   });
 
+  const sanitizedExperiences = (fetched.experiences || seedData.experiences).filter(
+    (exp) => exp.id !== 'exp-fiverr' && !/fiverr|codepythonics/i.test(exp.company || '')
+  );
+  const rawContact = { ...seedData.content.contact, ...fetched.content?.contact } as Record<string, string | undefined>;
+  delete rawContact.fiverr;
+
   return {
     ...seedData,
     ...fetched,
+    experiences: sanitizedExperiences,
     blogPosts: normalizedBlogs,
     content: {
       hero: { ...seedData.content.hero, ...fetched.content?.hero },
       about: { ...seedData.content.about, ...fetched.content?.about },
-      contact: { ...seedData.content.contact, ...fetched.content?.contact },
+      contact: rawContact as PortfolioData['content']['contact'],
     },
   };
 }

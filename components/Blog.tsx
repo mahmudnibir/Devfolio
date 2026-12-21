@@ -29,14 +29,14 @@ const Blog: React.FC = () => {
 
   return (
     <Section id="blog" title="From My Blog" icon={<DocumentTextIcon />}>
-      <div className="max-w-lg mx-auto mb-12">
-        <div className="mb-8">
+      <div className="max-w-xl mx-auto mb-10 sm:mb-12">
+        <div className="mb-6 sm:mb-8">
             <input 
-              type="text"
+              type="search"
               placeholder="Search articles..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-white border border-cream-200 rounded-full px-5 py-3 text-stone-700 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-sm transition-shadow focus:shadow-md"
+              className="w-full min-h-[44px] bg-white border border-cream-200 rounded-full px-5 py-3 text-base sm:text-sm text-stone-700 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-sm transition-shadow focus:shadow-md"
             />
         </div>
         <div className="flex justify-center flex-wrap gap-2">
@@ -44,7 +44,7 @@ const Blog: React.FC = () => {
             <button
               key={category}
               onClick={() => setActiveCategory(category)}
-              className={`px-4 py-2 text-sm font-semibold rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 focus:ring-offset-cream-50 ${
+              className={`px-4 py-2 min-h-[40px] text-xs sm:text-sm font-semibold rounded-full transition-all duration-300 whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 focus:ring-offset-cream-50 ${
                 activeCategory === category
                   ? 'bg-amber-500 text-white shadow-md'
                   : 'text-stone-500 bg-cream-100 hover:bg-cream-200 hover:text-stone-700'

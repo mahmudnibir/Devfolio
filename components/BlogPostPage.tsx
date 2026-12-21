@@ -47,26 +47,26 @@ const BlogPostPage: React.FC<BlogPostPageProps> = ({ slug }) => {
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
-      <main className="flex-grow container mx-auto px-6 md:px-12 py-16 md:py-20">
+      <main className="flex-grow container mx-auto px-4 sm:px-6 md:px-12 py-10 sm:py-16 md:py-20">
         <article
           data-xray-component="BlogPostPage"
           data-xray-file="components/BlogPostPage.tsx"
           data-xray-note="Markdown article view parsed via marked.js inside a constrained max-w-4xl reading container."
-          className="max-w-4xl mx-auto"
+          className="max-w-4xl mx-auto min-w-0"
         >
-          <div className="mb-8">
+          <div className="mb-6 sm:mb-8">
             <Link
               to="/#blog"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-600 hover:underline whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-600 hover:underline whitespace-nowrap min-h-[40px]"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Articles</span>
             </Link>
           </div>
 
-          <header className="mb-10 text-center">
-            <p className="text-sm font-xray-mono text-stone-500 mb-3">{post.publishedDate}</p>
-            <h1 className="text-3xl md:text-5xl font-extrabold text-stone-800 leading-tight">
+          <header className="mb-8 sm:mb-10 text-center">
+            <p className="text-xs sm:text-sm font-xray-mono text-stone-500 mb-3">{post.publishedDate}</p>
+            <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-stone-800 leading-tight break-words">
               {post.title}
             </h1>
             <div className="flex justify-center flex-wrap gap-2 mt-5">
@@ -109,7 +109,7 @@ const BlogPostPage: React.FC<BlogPostPageProps> = ({ slug }) => {
           )}
 
           <div
-            className="prose prose-lg max-w-none prose-headings:text-stone-900 prose-a:text-amber-600 hover:prose-a:text-amber-700 prose-code:text-amber-700"
+            className="prose prose-base sm:prose-lg max-w-none min-w-0 overflow-x-hidden break-words prose-headings:text-stone-900 prose-a:text-amber-600 hover:prose-a:text-amber-700 prose-code:text-amber-700 prose-pre:overflow-x-auto prose-pre:max-w-full"
             dangerouslySetInnerHTML={getHTML(post.content)}
           />
         </article>

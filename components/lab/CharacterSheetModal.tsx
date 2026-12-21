@@ -76,7 +76,7 @@ const CharacterSheetModal: React.FC = () => {
         style={{ boxShadow: '6px 6px 0px #1f1b2e' }}
       >
         {/* Top Action Bar (Hidden when printing) */}
-        <div className="no-print flex items-center justify-between gap-3 pb-4 mb-6 border-b-2 border-[#1f1b2e]/15">
+        <div className="no-print flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b-2 border-[#1f1b2e]/15">
           <div className="font-xray-mono text-xs font-semibold uppercase tracking-wider text-amber-800">
             Character Sheet · Verified GitHub Résumé
           </div>
@@ -308,7 +308,7 @@ const CharacterSheetModal: React.FC = () => {
         </div>
 
         {/* Print Footer */}
-        <div className="mt-6 pt-4 border-t border-[#1f1b2e]/15 flex items-center justify-between font-xray-mono text-[10px] text-stone-600">
+        <div className="mt-6 pt-4 border-t border-[#1f1b2e]/15 flex flex-wrap items-center justify-between gap-2 font-xray-mono text-[10px] text-stone-600">
           <span>Data synced from github.com/{githubProfile.login}</span>
           <span>{githubProfile.publicRepos} public repos · {githubProfile.totalStars} stars</span>
         </div>

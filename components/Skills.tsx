@@ -118,15 +118,15 @@ const Skills: React.FC = () => {
     <Section id="skills" title="Skills & GitHub Mastery" icon={<SparklesIcon />}>
       <div className="max-w-6xl mx-auto space-y-8">
         {/* Live GitHub Language Breakdown Strip */}
-        <div className="bg-cream-100 border border-cream-200 rounded-lg p-5 sm:p-6">
+        <div className="bg-cream-100 border border-cream-200 rounded-lg p-4 sm:p-6 min-w-0">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-cream-200">
-            <div className="flex items-center gap-2 text-stone-800">
+            <div className="flex items-center gap-2 text-stone-800 min-w-0">
               <GitHubIcon className="w-5 h-5 text-amber-600 shrink-0" />
-              <h3 className="text-sm font-bold">
+              <h3 className="text-sm font-bold break-words">
                 Live GitHub Footprint · @{githubProfile.login}
               </h3>
             </div>
-            <p className="font-xray-mono text-xs text-stone-600">
+            <p className="font-xray-mono text-xs text-stone-600 leading-relaxed">
               {githubProfile.originalRepos} original repos · {githubProfile.liveApps} live apps · {githubProfile.totalStars} stars · {githubProfile.followers} followers
             </p>
           </div>
@@ -165,7 +165,7 @@ const Skills: React.FC = () => {
           className="grid lg:grid-cols-12 gap-8 items-start"
         >
           {/* Left: 3 Connected Skill Branches */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-5 sm:space-y-6 min-w-0">
             {branchOrder.map((branchKey, bIdx) => {
               const meta = BRANCH_META[branchKey];
               const nodes = grouped[branchKey];
@@ -174,12 +174,12 @@ const Skills: React.FC = () => {
               return (
                 <div
                   key={branchKey}
-                  className="relative bg-cream-100 border border-cream-200 rounded-lg p-5"
+                  className="relative bg-cream-100 border border-cream-200 rounded-lg p-4 sm:p-5 min-w-0"
                 >
-                  <div className="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-cream-200">
-                    <div className="flex items-center gap-2.5 text-stone-800">
-                      <span className="text-amber-600">{meta.icon}</span>
-                      <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 mb-4 pb-3 border-b border-cream-200">
+                    <div className="flex items-center gap-2.5 text-stone-800 min-w-0">
+                      <span className="text-amber-600 shrink-0">{meta.icon}</span>
+                      <div className="min-w-0">
                         <h3 className="text-sm font-bold leading-tight">{meta.label}</h3>
                         <p className="text-xs text-stone-500">{meta.subtitle}</p>
                       </div>
@@ -189,7 +189,7 @@ const Skills: React.FC = () => {
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap gap-2.5">
+                  <div className="flex flex-wrap gap-2 sm:gap-2.5">
                     {nodes.map((skill) => {
                       const isSelected = skill.id === selectedSkill.id;
                       return (
@@ -199,7 +199,7 @@ const Skills: React.FC = () => {
                           key={skill.id}
                           type="button"
                           onClick={() => handleSelect(skill.id)}
-                          className={`relative px-4 py-2 min-h-[40px] rounded-md text-sm font-semibold border transition-all duration-150 active:scale-[0.98] whitespace-nowrap ${
+                          className={`relative px-3.5 sm:px-4 py-2 min-h-[44px] rounded-md text-xs sm:text-sm font-semibold border transition-all duration-150 active:scale-[0.98] whitespace-nowrap ${
                             isSelected
                               ? 'bg-amber-500 text-stone-950 border-stone-900'
                               : 'bg-cream-50 text-stone-700 border-cream-300 hover:border-amber-500 hover:text-stone-900'
@@ -218,8 +218,8 @@ const Skills: React.FC = () => {
           </div>
 
           {/* Right: Live Proof Inspector Card */}
-          <aside className="lg:col-span-5 lg:sticky lg:top-24">
-            <div className="bg-cream-100 border border-cream-200 rounded-lg p-6 space-y-5">
+          <aside className="lg:col-span-5 lg:sticky lg:top-24 min-w-0">
+            <div className="bg-cream-100 border border-cream-200 rounded-lg p-5 sm:p-6 space-y-5 min-w-0">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-1">
                   <span className="font-xray-mono text-[11px] text-amber-600">

@@ -59,7 +59,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, index }) => {
   return (
     <article
       ref={cardRef}
-      className={`group bg-cream-100 rounded-lg overflow-hidden border border-cream-300/80 transition-all duration-300 ease-out flex flex-col hover:-translate-y-1 ${
+      className={`group min-w-0 bg-cream-100 rounded-lg overflow-hidden border border-cream-300/80 transition-all duration-300 ease-out flex flex-col hover:-translate-y-1 ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
       }`}
       style={{ transitionDelay: `${Math.min(index, 6) * 60}ms` }}
@@ -76,7 +76,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, index }) => {
           <BlogCoverPlaceholder title={title} tag={tags[0]} />
         )}
       </Link>
-      <div className="p-6 flex flex-col flex-grow">
+      <div className="p-5 sm:p-6 flex flex-col flex-grow min-w-0">
         <p className="font-xray-mono text-xs text-stone-500 mb-2">{publishedDate}</p>
         <h3 className="text-lg font-bold text-stone-800 mb-2 leading-snug transition-colors duration-200 group-hover:text-amber-600">
           <Link to={`/blog/${slug}`}>{title}</Link>

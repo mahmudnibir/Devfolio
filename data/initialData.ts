@@ -319,18 +319,6 @@ export const seedData: PortfolioData = {
         'Documented projects openly so learners and fellow builders can inspect code and run live demos.',
       ],
     },
-    {
-      id: 'exp-fiverr',
-      role: 'Freelance Developer',
-      company: 'Fiverr (@codepythonics)',
-      period: 'Ongoing',
-      description:
-        'Available for custom Python automation scripts, responsive web tools, and focused software builds tailored to client needs.',
-      tasks: [
-        'Turn concise project specs into working scripts, browser utilities, and clean web interfaces.',
-        'Communicate clearly on scope, delivery milestones, and runnable setup instructions.',
-      ],
-    },
   ],
   // Skills & mastery collected from github.com/mahmudnibir repos + README
   skills: [
@@ -503,7 +491,6 @@ export const seedData: PortfolioData = {
       linkedin: '',
       facebook: INITIAL_GITHUB_PROFILE.facebookUrl,
       website: INITIAL_GITHUB_PROFILE.websiteUrl,
-      fiverr: INITIAL_GITHUB_PROFILE.fiverrUrl,
     },
   },
   visitorData: {

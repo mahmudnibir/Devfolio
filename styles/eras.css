@@ -16,6 +16,11 @@ html[data-era="pixel"] body {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace !important;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 html[data-era="pixel"] body {
   background-image:
     linear-gradient(to right, rgba(31, 27, 46, 0.055) 1px, transparent 1px),
@@ -106,28 +111,30 @@ html[data-era="pixel"] #hero h1 {
 
 html[data-era="pixel"] #hero h2 {
   font-family: 'Press Start 2P', monospace !important;
-  font-size: clamp(1.6rem, 3.2vw, 2.75rem) !important;
-  line-height: 1.32 !important;
+  font-size: clamp(1.3rem, 5.2vw, 2.75rem) !important;
+  line-height: 1.35 !important;
   color: #1f1b2e !important;
   -webkit-text-fill-color: #1f1b2e !important;
   background: none !important;
   text-shadow: 3px 3px 0px #f59e0b;
+  overflow-wrap: break-word;
 }
 
 html[data-era="pixel"] #hero h3 {
   font-family: 'Silkscreen', monospace !important;
-  font-size: clamp(1.1rem, 2.1vw, 1.65rem) !important;
+  font-size: clamp(0.95rem, 3.2vw, 1.65rem) !important;
   line-height: 1.4 !important;
   color: #2a8c62 !important;
 }
 
 html[data-era="pixel"] main section > div > h2 {
   font-family: 'Press Start 2P', monospace !important;
-  font-size: clamp(1.1rem, 2vw, 1.55rem) !important;
-  line-height: 1.45 !important;
+  font-size: clamp(0.95rem, 3vw, 1.55rem) !important;
+  line-height: 1.48 !important;
   color: #1f1b2e !important;
   -webkit-text-fill-color: #1f1b2e !important;
   background: none !important;
+  overflow-wrap: break-word;
 }
 
 html[data-era="pixel"] main h3,
@@ -141,8 +148,9 @@ html[data-era="pixel"] article h1 {
 
 html[data-era="pixel"] article h1 {
   font-family: 'Press Start 2P', monospace !important;
-  font-size: clamp(1.35rem, 2.6vw, 2.1rem) !important;
-  line-height: 1.4 !important;
+  font-size: clamp(1.1rem, 4vw, 2.1rem) !important;
+  line-height: 1.42 !important;
+  overflow-wrap: break-word;
 }
 
 html[data-era="pixel"] main p,
@@ -1046,6 +1054,86 @@ html[data-era="pixel"][data-time="night"] .hero-pixel-stars {
 @media (prefers-reduced-motion: reduce) {
   .pixel-star {
     animation: none;
+  }
+}
+
+/* ============================================================================
+   Mobile Responsive Refinements (< 640px)
+   Keep hard pixel/brutalist shadows crisp inside phone viewport margins
+   and ensure article code blocks scroll horizontally inside themselves.
+   ============================================================================ */
+article pre {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 639px) {
+  html[data-era="pixel"] #about img {
+    box-shadow: 5px 5px 0px #2a8c62, 5px 5px 0px 3px #1f1b2e !important;
+  }
+
+  html[data-era="pixel"] [data-xray-component="ProjectCard"],
+  html[data-era="pixel"] [data-xray-component="NotFoundPage"],
+  html[data-era="pixel"] #blog article,
+  html[data-era="pixel"] #contact form,
+  html[data-era="pixel"] #about .border-dashed,
+  html[data-era="pixel"] #skills [data-xray-component="Skills"] > div > div,
+  html[data-era="pixel"] #skills aside > div {
+    box-shadow: 3px 3px 0px #1f1b2e !important;
+  }
+
+  html[data-era="pixel"][data-time="sunset"] [data-xray-component="ProjectCard"],
+  html[data-era="pixel"][data-time="sunset"] [data-xray-component="NotFoundPage"],
+  html[data-era="pixel"][data-time="sunset"] #blog article,
+  html[data-era="pixel"][data-time="sunset"] #contact form,
+  html[data-era="pixel"][data-time="sunset"] #about .border-dashed,
+  html[data-era="pixel"][data-time="sunset"] #skills [data-xray-component="Skills"] > div > div,
+  html[data-era="pixel"][data-time="sunset"] #skills aside > div {
+    box-shadow: 3px 3px 0px #7c2d12 !important;
+  }
+
+  html[data-era="pixel"][data-time="night"] [data-xray-component="ProjectCard"],
+  html[data-era="pixel"][data-time="night"] [data-xray-component="NotFoundPage"],
+  html[data-era="pixel"][data-time="night"] #blog article,
+  html[data-era="pixel"][data-time="night"] #contact form,
+  html[data-era="pixel"][data-time="night"] #about .border-dashed,
+  html[data-era="pixel"][data-time="night"] #skills [data-xray-component="Skills"] > div > div,
+  html[data-era="pixel"][data-time="night"] #skills aside > div {
+    box-shadow: 3px 3px 0px #090710 !important;
+  }
+
+  html[data-era="brutalist"] #about img {
+    box-shadow: 5px 5px 0px #ffe600, 5px 5px 0px 3px #111111 !important;
+  }
+
+  html[data-era="brutalist"] [data-xray-component="ProjectCard"],
+  html[data-era="brutalist"] [data-xray-component="NotFoundPage"],
+  html[data-era="brutalist"] #blog article,
+  html[data-era="brutalist"] #contact form,
+  html[data-era="brutalist"] #about .border-dashed {
+    box-shadow: 3px 3px 0px #111111 !important;
+  }
+
+  html[data-era="pixel"] header a:first-child {
+    font-size: 0.9rem !important;
+  }
+
+  html[data-era="pixel"] main p,
+  html[data-era="pixel"] main li {
+    font-size: 0.88rem;
+  }
+
+  .pixel-moon {
+    top: 8%;
+    right: 6%;
+    width: 26px;
+    height: 26px;
+  }
+
+  .pixel-moon::after {
+    width: 14px;
+    height: 14px;
   }
 }
 

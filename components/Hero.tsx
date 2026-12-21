@@ -47,9 +47,9 @@ const TypingEffect: React.FC<{ text: string; delay: number }> = ({ text, delay }
     }, [text, delay]);
 
     return (
-        <h3 className="text-4xl md:text-6xl font-bold text-stone-600 mb-8 h-20 md:h-auto">
+        <h3 className="text-2xl sm:text-4xl md:text-6xl font-bold text-stone-600 mb-6 sm:mb-8 min-h-[3.75rem] sm:min-h-[4.5rem] md:min-h-0 leading-tight">
             {displayedText}
-            {!isTypingComplete && <span className="inline-block w-1 h-10 md:h-14 bg-stone-600 animate-blink align-middle ml-1"></span>}
+            {!isTypingComplete && <span className="inline-block w-1 h-7 sm:h-10 md:h-14 bg-stone-600 animate-blink align-middle ml-1"></span>}
         </h3>
     );
 };
@@ -76,7 +76,7 @@ const Hero: React.FC = () => {
             data-xray-component="Hero"
             data-xray-file="components/Hero.tsx"
             data-xray-note="2-column asymmetric split with staggered CSS entrance delays and lightweight scroll-linked vertical parallax (transform only, GPU-composited)."
-            className="relative min-h-screen flex items-center justify-center overflow-hidden"
+            className="relative min-h-[calc(100svh-72px)] py-12 md:py-16 flex items-center justify-center overflow-hidden"
         >
              <div className="hero-sky-bg absolute inset-0 bg-cream-50" style={{ backgroundImage: 'radial-gradient(ellipse at center, rgba(217, 119, 6, 0.1), transparent 70%)' }}></div>
              {/* Cozy pixel starfield visible exclusively in Pixel Night mode */}
@@ -96,39 +96,39 @@ const Hero: React.FC = () => {
                 <span className="pixel-moon" aria-hidden="true" />
              </div>
             
-            <div className="container mx-auto px-6 md:px-12 grid md:grid-cols-2 gap-12 items-center relative z-10">
-                <div className="max-w-xl text-center md:text-left">
+            <div className="w-full max-w-6xl mx-auto px-0 sm:px-2 md:px-4 grid md:grid-cols-2 gap-10 md:gap-12 items-center relative z-10">
+                <div className="max-w-xl mx-auto md:mx-0 text-center md:text-left min-w-0">
                      <div className="animate-fade-in-up" style={{ opacity: 0, animationDelay: '100ms' }}>
-                        <h1 className="text-amber-600 font-mono text-lg mb-4">{hero.greeting}</h1>
+                        <h1 className="text-amber-600 font-mono text-base sm:text-lg mb-3 sm:mb-4">{hero.greeting}</h1>
                     </div>
                     <div className="animate-fade-in-up" style={{ opacity: 0, animationDelay: '200ms' }}>
-                        <h2 className="text-5xl md:text-7xl font-bold text-stone-800 mb-4 bg-gradient-to-r from-amber-500 to-orange-500 text-transparent bg-clip-text">
+                        <h2 className="text-4xl sm:text-5xl md:text-7xl font-bold text-stone-800 mb-3 sm:mb-4 bg-gradient-to-r from-amber-500 to-orange-500 text-transparent bg-clip-text break-words">
                             {hero.name}
                         </h2>
                     </div>
                     <TypingEffect text={hero.title} delay={300} />
 
                     <div className="animate-fade-in-up" style={{ opacity: 0, animationDelay: '2800ms' }}>
-                         <p className="text-lg max-w-xl mb-12">
+                         <p className="text-base sm:text-lg max-w-xl mb-8 sm:mb-12 leading-relaxed">
                            {hero.subtitle}
                         </p>
                     </div>
 
-                    <div className="flex flex-wrap gap-4 justify-center md:justify-start animate-fade-in-up" style={{ opacity: 0, animationDelay: '2900ms' }}>
+                    <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 justify-center md:justify-start animate-fade-in-up" style={{ opacity: 0, animationDelay: '2900ms' }}>
                         <Link
                             to="#contact"
-                            className="bg-amber-500 text-white font-semibold py-3 px-6 rounded-md hover:bg-amber-600 transition-all duration-300 shadow-lg shadow-amber-500/30 hover:shadow-xl hover:shadow-amber-500/40 transform hover:-translate-y-1 whitespace-nowrap"
+                            className="inline-flex items-center justify-center min-h-[44px] bg-amber-500 text-white font-semibold py-3 px-6 rounded-md hover:bg-amber-600 transition-all duration-300 shadow-lg shadow-amber-500/30 hover:shadow-xl hover:shadow-amber-500/40 transform hover:-translate-y-1 whitespace-nowrap"
                         >
                             Let's Collaborate
                         </Link>
                         <Link
                             to="#projects"
-                            className="bg-transparent border border-amber-500 text-amber-500 font-semibold py-3 px-6 rounded-md hover:bg-amber-500/10 transition-all duration-300 whitespace-nowrap"
+                            className="inline-flex items-center justify-center min-h-[44px] bg-transparent border border-amber-500 text-amber-500 font-semibold py-3 px-6 rounded-md hover:bg-amber-500/10 transition-all duration-300 whitespace-nowrap"
                         >
                             Explore My Work
                         </Link>
                     </div>
-                    <div className="mt-6 flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-2 text-xs sm:text-sm animate-fade-in-up" style={{ opacity: 0, animationDelay: '3050ms' }}>
+                    <div className="mt-6 flex flex-wrap items-center justify-center md:justify-start gap-x-3 sm:gap-x-4 gap-y-2 text-xs sm:text-sm animate-fade-in-up" style={{ opacity: 0, animationDelay: '3050ms' }}>
                         <button
                             data-lab-control="true"
                             data-xray-control="true"

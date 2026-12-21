@@ -440,7 +440,6 @@ interface CachedGitHubProfile {
   githubUrl: string;
   websiteUrl: string;
   facebookUrl: string;
-  fiverrUrl: string;
   memberSince: string;
   publicRepos: number;
   originalRepos: number;
@@ -530,7 +529,6 @@ app.get('/api/github/profile', async (_req: Request, res: Response) => {
       }));
 
     const facebookSocial = socials.find((s) => String(s?.url || '').includes('facebook.com'));
-    const fiverrSocial = socials.find((s) => String(s?.url || '').includes('fiverr.com'));
     const createdAt = sanitizeText(user?.created_at, 20);
 
     const profile: CachedGitHubProfile = {
@@ -544,7 +542,6 @@ app.get('/api/github/profile', async (_req: Request, res: Response) => {
       githubUrl: normalizeSafeUrl(user?.html_url) || `https://github.com/${GITHUB_USERNAME}`,
       websiteUrl: normalizeSafeUrl(user?.blog) || 'https://nibirmahmud.me/',
       facebookUrl: normalizeSafeUrl(facebookSocial?.url) || 'https://www.facebook.com/devnibir',
-      fiverrUrl: normalizeSafeUrl(fiverrSocial?.url) || 'https://www.fiverr.com/codepythonics',
       memberSince: createdAt ? createdAt.slice(0, 4) : '2024',
       publicRepos: typeof user?.public_repos === 'number' ? user.public_repos : own.length,
       originalRepos: own.length,

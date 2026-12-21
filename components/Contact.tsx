@@ -9,7 +9,6 @@ import {
   PencilSquareIcon,
   CheckCircleIcon,
   EnvelopeIcon,
-  FiverrIcon,
 } from './IconComponents';
 import { DataContext } from '../contexts/DataContext';
 
@@ -64,13 +63,6 @@ const Contact: React.FC = () => {
       href: contact.facebook,
       external: true,
     },
-    contact.fiverr && {
-      icon: <FiverrIcon />,
-      label: 'Fiverr',
-      value: contact.fiverr.replace(/^https?:\/\/(www\.)?/, ''),
-      href: contact.fiverr,
-      external: true,
-    },
   ].filter(Boolean) as Array<{
     icon: React.ReactElement<{ className?: string }>;
     label: string;
@@ -85,35 +77,37 @@ const Contact: React.FC = () => {
         data-xray-component="Contact"
         data-xray-file="components/Contact.tsx"
         data-xray-note="2-column layout combining verified direct contact channels with a real mailto draft composer (no fake submission timer)."
-        className="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-start"
+        className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 md:gap-16 items-start"
       >
-        <div className="text-lg">
+        <div className="text-base sm:text-lg min-w-0">
           <h3 className="text-2xl font-bold text-stone-800 mb-4">Let's Connect</h3>
           <p className="mb-8">
             I'm open to freelance builds, collaborations, and interesting software or game ideas. Reach out directly by email or through any of my real profiles below.
           </p>
-          <div className="space-y-6">
+          <div className="space-y-5">
             {directContactInfo.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener noreferrer' : undefined}
-                className="flex items-center group"
+                className="flex items-center group min-w-0 min-h-[44px]"
               >
-                <span className="p-3 bg-cream-100 rounded-full mr-4 transition-colors group-hover:bg-amber-100">
+                <span className="p-3 bg-cream-100 rounded-full mr-4 shrink-0 transition-colors group-hover:bg-amber-100">
                   {React.cloneElement(item.icon, { className: 'w-6 h-6 text-amber-600' })}
                 </span>
-                <div>
+                <div className="min-w-0">
                   <h4 className="font-semibold text-stone-700">{item.label}</h4>
-                  <p className="text-stone-500 group-hover:text-amber-600 transition-colors">{item.value}</p>
+                  <p className="text-sm sm:text-base text-stone-500 group-hover:text-amber-600 transition-colors break-all sm:break-words">
+                    {item.value}
+                  </p>
                 </div>
               </a>
             ))}
           </div>
         </div>
 
-        <div className="bg-cream-100/50 p-8 rounded-lg border border-cream-200 w-full">
+        <div className="bg-cream-100/50 p-5 sm:p-8 rounded-lg border border-cream-200 w-full min-w-0">
           {submitted ? (
             <div className="text-center py-8 space-y-3">
               <CheckCircleIcon className="w-14 h-14 mx-auto text-emerald-600" />
@@ -152,7 +146,7 @@ const Contact: React.FC = () => {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Your Name"
-                  className="w-full bg-cream-200 border border-cream-300 rounded-md pl-10 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-amber-500 transition"
+                  className="w-full text-base bg-cream-200 border border-cream-300 rounded-md pl-10 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-amber-500 transition"
                 />
               </div>
               <div className="relative">
@@ -168,7 +162,7 @@ const Contact: React.FC = () => {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="Your Email"
-                  className="w-full bg-cream-200 border border-cream-300 rounded-md pl-10 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-amber-500 transition"
+                  className="w-full text-base bg-cream-200 border border-cream-300 rounded-md pl-10 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-amber-500 transition"
                 />
               </div>
               <div className="relative">
@@ -184,13 +178,13 @@ const Contact: React.FC = () => {
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Your Message"
-                  className="w-full bg-cream-200 border border-cream-300 rounded-md pl-10 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-amber-500 transition"
+                  className="w-full text-base bg-cream-200 border border-cream-300 rounded-md pl-10 pr-4 py-3 focus:outline-none focus:ring-2 focus:ring-amber-500 transition"
                 />
               </div>
               <div>
                 <button
                   type="submit"
-                  className="w-full bg-amber-500 text-white font-semibold py-3 px-6 rounded-md hover:bg-amber-600 transition-all duration-300 flex items-center justify-center active:scale-[0.98]"
+                  className="w-full min-h-[44px] bg-amber-500 text-white font-semibold py-3 px-6 rounded-md hover:bg-amber-600 transition-all duration-300 flex items-center justify-center active:scale-[0.98]"
                 >
                   Open in Email Client
                 </button>

@@ -632,8 +632,8 @@ const CommandTerminal: React.FC = () => {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Tab Switcher */}
-        <div className="flex items-center justify-between px-3 py-2 border-b border-stone-800 bg-stone-900/70">
-          <div className="flex items-center gap-1">
+        <div className="flex items-center justify-between gap-2 px-3 py-2 border-b border-stone-800 bg-stone-900/70">
+          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar min-w-0">
             <button
               data-lab-control="true"
               data-xray-control="true"
@@ -684,7 +684,7 @@ const CommandTerminal: React.FC = () => {
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={handlePaletteKeyDown}
                 placeholder="Type a command, project, or design era..."
-                className="w-full bg-transparent text-sm text-stone-100 placeholder-stone-500 focus:outline-none"
+                className="w-full bg-transparent text-base sm:text-sm text-stone-100 placeholder-stone-500 focus:outline-none"
               />
               <kbd className="hidden sm:inline-block font-xray-mono text-[10px] px-1.5 py-0.5 rounded bg-stone-800 border border-stone-700 text-stone-400">
                 ESC
@@ -792,7 +792,7 @@ const CommandTerminal: React.FC = () => {
                 onChange={(e) => setTermInput(e.target.value)}
                 onKeyDown={handleTermKeyDown}
                 placeholder="Type a command (try: help)"
-                className="w-full bg-transparent text-emerald-200 placeholder-emerald-800 focus:outline-none"
+                className="w-full bg-transparent text-base sm:text-xs text-emerald-200 placeholder-emerald-800 focus:outline-none"
                 autoComplete="off"
                 spellCheck={false}
               />

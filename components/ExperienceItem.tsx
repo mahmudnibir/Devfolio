@@ -44,13 +44,15 @@ const ExperienceItem: React.FC<ExperienceItemProps> = ({ experience, index }) =>
       <span className="absolute flex items-center justify-center w-8 h-8 bg-amber-100 rounded-full -left-[17px] ring-4 ring-cream-50 text-amber-600">
         <BriefcaseIcon />
       </span>
-      <div className="ml-10">
-        <h3 className="flex items-center mb-1 text-lg font-semibold text-stone-800">
-          {role}
-          <span className="text-amber-700 text-sm font-medium ml-2 mr-2 px-2.5 py-0.5 rounded bg-amber-100">{company}</span>
+      <div className="ml-7 sm:ml-10 min-w-0">
+        <h3 className="flex flex-wrap items-center gap-2 mb-1.5 text-base sm:text-lg font-semibold text-stone-800 leading-snug">
+          <span>{role}</span>
+          <span className="text-amber-700 text-xs sm:text-sm font-medium px-2.5 py-0.5 rounded bg-amber-100 whitespace-nowrap">
+            {company}
+          </span>
         </h3>
         <time className="block mb-2 text-sm font-normal leading-none text-stone-500">{period}</time>
-        <ul className="mt-4 space-y-2 list-disc list-inside text-stone-600">
+        <ul className="mt-3 sm:mt-4 space-y-2 list-disc list-inside text-stone-600 break-words">
           {tasks.map((task, index) => (
             <li key={index}>{task}</li>
           ))}

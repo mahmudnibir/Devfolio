@@ -39,7 +39,7 @@ const MainPortfolio: React.FC = () => {
   return (
     <>
       <Header />
-      <main className="container mx-auto px-6 md:px-12">
+      <main className="container mx-auto px-4 sm:px-6 md:px-12">
         <Hero />
         <About />
         <Projects />
@@ -119,7 +119,7 @@ const App: React.FC = () => {
       return (
         <div className="min-h-screen flex flex-col">
           <Header />
-          <main className="flex-grow container mx-auto px-6 md:px-12 py-12">
+          <main className="flex-grow container mx-auto px-4 sm:px-6 md:px-12 py-8 sm:py-12">
             <Blog />
           </main>
           <Footer />
@@ -137,7 +137,7 @@ const App: React.FC = () => {
       return (
         <div className="min-h-screen flex flex-col">
           <Header />
-          <main className="flex-grow container mx-auto px-6 md:px-12 py-12">
+          <main className="flex-grow container mx-auto px-4 sm:px-6 md:px-12 py-8 sm:py-12">
             <Projects />
           </main>
           <Footer />
@@ -159,7 +159,7 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-cream-50 font-sans">
+    <div className="min-h-screen bg-cream-50 font-sans overflow-x-clip">
       {renderContent()}
       {!loading && !isAdminRoute && (
         <>

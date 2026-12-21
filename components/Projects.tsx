@@ -112,7 +112,7 @@ const Projects: React.FC = () => {
                     setSortBy('recent');
                   }}
                   aria-pressed={sortBy === 'recent'}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 text-xs font-semibold transition-colors whitespace-nowrap ${
                     sortBy === 'recent'
                       ? 'bg-stone-900 text-cream-50'
                       : 'text-stone-600 hover:bg-cream-200'
@@ -129,7 +129,7 @@ const Projects: React.FC = () => {
                     setSortBy('stars');
                   }}
                   aria-pressed={sortBy === 'stars'}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 sm:py-1.5 min-h-[40px] sm:min-h-0 text-xs font-semibold transition-colors whitespace-nowrap ${
                     sortBy === 'stars'
                       ? 'bg-stone-900 text-cream-50'
                       : 'text-stone-600 hover:bg-cream-200'
@@ -149,7 +149,7 @@ const Projects: React.FC = () => {
                 disabled={isSyncing}
                 title="Refresh live repositories from GitHub"
                 aria-label="Refresh live repositories from GitHub"
-                className="w-8 h-8 inline-flex items-center justify-center rounded-md border border-stone-300 bg-cream-100 text-stone-700 hover:bg-cream-200 disabled:opacity-60 transition-colors shrink-0"
+                className="w-10 h-10 sm:w-8 sm:h-8 inline-flex items-center justify-center rounded-md border border-stone-300 bg-cream-100 text-stone-700 hover:bg-cream-200 disabled:opacity-60 transition-colors shrink-0"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
               </button>
@@ -171,7 +171,7 @@ const Projects: React.FC = () => {
                       setActiveLanguage(name);
                     }}
                     aria-pressed={active}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-md border transition-colors whitespace-nowrap active:scale-[0.98] ${
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] text-xs font-semibold rounded-md border transition-colors whitespace-nowrap active:scale-[0.98] ${
                       active
                         ? 'bg-amber-500 text-stone-950 border-stone-900'
                         : 'text-stone-700 bg-cream-100 border-stone-300 hover:bg-cream-200'
@@ -184,7 +184,7 @@ const Projects: React.FC = () => {
               })}
             </div>
 
-            <label className="relative md:w-64 shrink-0">
+            <label className="relative w-full md:w-64 shrink-0">
               <span className="sr-only">Search repositories</span>
               <Search className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
@@ -192,7 +192,7 @@ const Projects: React.FC = () => {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search repos or tools..."
-                className="w-full pl-9 pr-3 py-2 text-sm rounded-md border border-stone-300 bg-cream-100 text-stone-800 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                className="w-full min-h-[42px] pl-9 pr-3 py-2 text-base sm:text-sm rounded-md border border-stone-300 bg-cream-100 text-stone-800 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-500"
               />
             </label>
           </div>

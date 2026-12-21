@@ -31,11 +31,6 @@ export const LinkedInIcon: React.FC<{className?: string}> = ({ className = "w-6 
         <path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.25 6.5 1.75 1.75 0 016.5 8.25zM19 19h-3v-4.74c0-1.42-.6-2.38-1.76-2.38-1.16 0-1.74.78-2.03 1.53-.1.26-.13.62-.13.98V19h-3v-9h3v1.32c.43-.8 1.53-1.62 3.26-1.62 2.39 0 4.14 1.56 4.14 4.88V19z" />
     </svg>
 );
-export const FiverrIcon: React.FC<{className?: string}> = ({ className = "w-6 h-6" }) => (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className={className}>
-        <path d="M18.711 3.289H5.289a2 2 0 0 0-2 2v13.422a2 2 0 0 0 2 2h13.422a2 2 0 0 0 2-2V5.289a2 2 0 0 0-2-2ZM12.11 15.344a3.1 3.1 0 0 1-3.089-3.089c0-1.722 1.367-3.089 3.089-3.089.8 0 1.556.311 2.112.867V6.511h2.667v5.578h-2.667v1.255Z"></path>
-    </svg>
-);
 export const MailIcon: React.FC<{className?: string}> = ({ className = "w-6 h-6" }) => (
     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={className}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />

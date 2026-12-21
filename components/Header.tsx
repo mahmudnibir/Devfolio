@@ -60,8 +60,16 @@ const Header: React.FC = () => {
             if (section) observer.observe(section);
         });
 
+        const handleResize = () => {
+            if (window.innerWidth >= 768) {
+                setIsOpen(false);
+            }
+        };
+        window.addEventListener('resize', handleResize);
+
         return () => {
             window.removeEventListener('scroll', handleScroll);
+            window.removeEventListener('resize', handleResize);
             sections.forEach(section => {
                 if (section) observer.unobserve(section);
             });
@@ -81,7 +89,7 @@ const Header: React.FC = () => {
             data-xray-component="Header"
             data-xray-file="components/Header.tsx"
             data-xray-note="Sticky 3-zone header using IntersectionObserver (-40% / -60% rootMargin) with a tucked-away Secret Lab trigger beside Contact."
-            className={`sticky top-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-cream-50/90 backdrop-blur-lg shadow-sm border-b border-cream-200/80' : 'bg-transparent'}`}
+            className={`sticky top-0 z-50 transition-all duration-300 ${isScrolled || isOpen ? 'bg-cream-50/95 backdrop-blur-lg shadow-sm border-b border-cream-200/80' : 'bg-transparent'}`}
         >
             <nav className="container mx-auto px-4 sm:px-6 md:px-12 h-[72px] flex items-center" aria-label="Primary">
                 <div className="w-full flex items-center justify-between gap-4">

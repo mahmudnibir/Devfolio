@@ -40,23 +40,23 @@ const ProjectCaseStudyPage: React.FC<ProjectCaseStudyPageProps> = ({ slug }) => 
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
-      <main className="flex-grow container mx-auto px-6 md:px-12 py-16 md:py-20">
+      <main className="flex-grow container mx-auto px-4 sm:px-6 md:px-12 py-10 sm:py-16 md:py-20">
         <article
           data-xray-component="ProjectCaseStudyPage"
           data-xray-file="components/ProjectCaseStudyPage.tsx"
           data-xray-note="Clean-URL case study layout (2/3 prose narrative + 1/3 sticky project link rail)."
-          className="max-w-4xl mx-auto"
+          className="max-w-4xl mx-auto min-w-0"
         >
-          <header className="mb-10">
+          <header className="mb-8 sm:mb-10">
             <Link
               to="/#projects"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-600 hover:underline mb-4 whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-600 hover:underline mb-4 whitespace-nowrap min-h-[40px]"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Projects</span>
             </Link>
             <div className="flex flex-wrap items-center gap-3">
-              <h1 className="text-3xl md:text-5xl font-extrabold text-stone-800">{title}</h1>
+              <h1 className="text-2xl sm:text-3xl md:text-5xl font-extrabold text-stone-800 break-words">{title}</h1>
               {typeof stars === 'number' && stars > 0 && (
                 <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-cream-100 border border-stone-900 font-xray-mono text-xs font-bold text-stone-800 tabular-nums">
                   <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
@@ -85,12 +85,12 @@ const ProjectCaseStudyPage: React.FC<ProjectCaseStudyPageProps> = ({ slug }) => 
             <img
               src={imageUrl}
               alt={title}
-              className="w-full h-auto max-h-[480px] object-cover rounded-lg border-2 border-stone-900 mb-10"
+              className="w-full h-auto max-h-[480px] object-cover rounded-lg border-2 border-stone-900 mb-8 sm:mb-10"
             />
           )}
 
           <div className="grid md:grid-cols-3 gap-8 mb-12">
-            <div className="md:col-span-2 space-y-8">
+            <div className="md:col-span-2 space-y-8 min-w-0">
               <div>
                 <h2 className="text-2xl font-bold text-stone-800 border-b-2 border-amber-500 pb-2 mb-3">
                   The Problem

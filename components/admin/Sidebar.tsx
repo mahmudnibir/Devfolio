@@ -23,7 +23,7 @@ interface SidebarProps {
 const NavItem: React.FC<{ tabName: string; label: string; icon: React.ReactNode; } & SidebarProps> = ({ tabName, label, icon, activeTab, setActiveTab }) => (
     <button
         onClick={() => setActiveTab(tabName)}
-        className={`w-full text-left px-4 py-2.5 text-sm font-medium rounded-lg transition-colors duration-200 flex items-center ${
+        className={`shrink-0 md:w-full text-left px-3.5 md:px-4 py-2.5 min-h-[40px] text-sm font-medium rounded-lg transition-colors duration-200 flex items-center whitespace-nowrap ${
             activeTab === tabName
             ? 'bg-amber-500 text-white shadow-md shadow-amber-500/20'
             : 'text-stone-600 hover:bg-cream-200 hover:text-stone-800'
@@ -47,31 +47,45 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) => {
   ];
 
   return (
-    <aside className="w-64 bg-cream-100 p-4 flex flex-col justify-between shadow-lg border-r border-cream-200">
+    <aside className="w-full md:w-64 shrink-0 bg-cream-100 p-3 sm:p-4 flex flex-col justify-between shadow-sm md:shadow-lg border-b md:border-b-0 md:border-r border-cream-200">
       <div>
-        <div className="flex items-center mb-6 p-2">
-            <Link to="#" className="text-xl font-bold text-stone-800">
+        <div className="flex items-center justify-between gap-2 mb-3 md:mb-6 px-1 md:p-2">
+            <Link to="/" className="text-lg md:text-xl font-bold text-stone-800 whitespace-nowrap">
                 <span className="text-amber-600">{'<'}</span>
                 AdminPanel
                 <span className="text-amber-600">{' />'}</span>
             </Link>
+            <div className="flex items-center gap-2 md:hidden">
+              <Link
+                to="/"
+                className="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-lg border border-cream-300 text-stone-700 hover:bg-cream-200 whitespace-nowrap"
+              >
+                Site
+              </Link>
+              <button
+                onClick={logout}
+                className="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-lg border border-cream-300 text-stone-700 hover:bg-cream-200 whitespace-nowrap"
+              >
+                Logout
+              </button>
+            </div>
         </div>
-        <div className="mb-4 pb-4 border-b border-cream-200">
+        <div className="hidden md:block mb-4 pb-4 border-b border-cream-200">
             <Link 
-                to="#" 
+                to="/" 
                 className="w-full text-left px-4 py-2.5 text-sm font-medium rounded-lg transition-colors duration-200 flex items-center text-stone-600 hover:bg-cream-200 hover:text-stone-800"
             >
                 <EyeIcon />
                 View Site
             </Link>
         </div>
-        <nav className="space-y-2">
+        <nav className="flex md:flex-col gap-1.5 md:gap-0 md:space-y-2 overflow-x-auto no-scrollbar pb-1 md:pb-0">
             {navItems.map(item => (
                 <NavItem key={item.name} tabName={item.name} label={item.label} icon={item.icon} activeTab={activeTab} setActiveTab={setActiveTab} />
             ))}
         </nav>
       </div>
-      <div className="pt-4 border-t border-cream-200">
+      <div className="hidden md:block pt-4 border-t border-cream-200">
         <button
           onClick={logout}
           className="w-full text-left px-4 py-2.5 text-sm font-medium rounded-lg transition-colors duration-200 flex items-center text-stone-600 hover:bg-cream-200 hover:text-stone-800"

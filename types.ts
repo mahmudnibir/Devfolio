@@ -81,7 +81,6 @@ export interface EditableContent {
     linkedin?: string;
     facebook?: string;
     website?: string;
-    fiverr: string;
   }
 }
 

@@ -112,10 +112,6 @@ const ContentEditor: React.FC = () => {
               <label className="block text-sm font-medium text-stone-600">Website URL (optional)</label>
               <input type="url" value={content.contact.website || ''} onChange={e => handleContentChange('contact', 'website', e.target.value)} className="mt-1 block w-full form-input bg-white" />
             </div>
-            <div>
-              <label className="block text-sm font-medium text-stone-600">Fiverr URL</label>
-              <input type="url" value={content.contact.fiverr || ''} onChange={e => handleContentChange('contact', 'fiverr', e.target.value)} className="mt-1 block w-full form-input bg-white" />
-            </div>
           </div>
         </div>
       </div>
