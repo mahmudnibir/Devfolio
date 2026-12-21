@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, BookOpen } from 'lucide-react';
 import { marked } from 'marked';
 import { DataContext } from '../contexts/DataContext';
 import { BlogPost } from '../types';
@@ -15,10 +15,12 @@ interface BlogPostPageProps {
 const BlogPostPage: React.FC<BlogPostPageProps> = ({ slug }) => {
   const { data } = useContext(DataContext);
   const [post, setPost] = useState<BlogPost | null>(null);
+  const [imgFailed, setImgFailed] = useState(false);
 
   useEffect(() => {
     const foundPost = data.blogPosts.find((p) => p.slug === slug) || null;
     setPost(foundPost);
+    setImgFailed(false);
     if (foundPost) {
       document.title = `${foundPost.title} | Nibir Mahmud`;
     }
@@ -39,6 +41,8 @@ const BlogPostPage: React.FC<BlogPostPageProps> = ({ slug }) => {
     const rawMarkup = marked.parse(markdown);
     return { __html: rawMarkup as string };
   };
+
+  const showImage = Boolean(post.imageUrl && post.imageUrl.trim()) && !imgFailed;
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -77,12 +81,31 @@ const BlogPostPage: React.FC<BlogPostPageProps> = ({ slug }) => {
             </div>
           </header>
 
-          {post.imageUrl && (
+          {showImage ? (
             <img
               src={post.imageUrl}
               alt={post.title}
-              className="w-full h-auto max-h-[480px] object-cover rounded-lg mb-10 border-2 border-stone-900"
+              onError={() => setImgFailed(true)}
+              className="w-full aspect-video object-cover rounded-lg mb-10 border-2 border-stone-900"
             />
+          ) : (
+            <div
+              className="w-full aspect-video rounded-lg mb-10 bg-cream-200 border-2 border-stone-900 flex flex-col items-center justify-center gap-3 p-8 text-center"
+              style={{
+                backgroundImage:
+                  'linear-gradient(to right, rgba(31, 27, 46, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(31, 27, 46, 0.06) 1px, transparent 1px)',
+                backgroundSize: '16px 16px',
+              }}
+              role="img"
+              aria-label={post.title}
+            >
+              <div className="w-16 h-16 rounded-md bg-amber-500/20 border-2 border-stone-900 flex items-center justify-center text-amber-700">
+                <BookOpen className="w-8 h-8" />
+              </div>
+              <span className="font-xray-mono text-xs font-bold uppercase tracking-wider text-stone-700">
+                {post.tags[0] || 'Article'}
+              </span>
+            </div>
           )}
 
           <div

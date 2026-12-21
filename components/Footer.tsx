@@ -33,13 +33,13 @@ const Footer: React.FC = () => {
     <footer
       data-xray-component="Footer"
       data-xray-file="components/Footer.tsx"
-      data-xray-note="Responsive 3-zone footer using real verified social links and clean History-routed navigation."
-      className="bg-cream-100/50 border-t border-cream-200"
+      data-xray-note="High-contrast responsive 3-zone footer using real verified social links. Admin stays accessible directly at /admin."
+      className="site-footer border-t"
     >
       <div className="container mx-auto px-6 md:px-12 py-12">
         <div className="flex flex-col md:flex-row justify-between items-center gap-8">
-          <Link to="/" className="inline-flex items-center gap-2.5 text-xl font-extrabold tracking-tight text-stone-800 whitespace-nowrap">
-            <span className="inline-block w-3 h-3 bg-amber-500 border-2 border-stone-900" aria-hidden="true" />
+          <Link to="/" className="inline-flex items-center gap-2.5 text-xl font-extrabold tracking-tight whitespace-nowrap transition-colors">
+            <span className="inline-block w-3 h-3 bg-amber-500 border-2 border-current" aria-hidden="true" />
             <span>NIBIR</span>
           </Link>
 
@@ -48,7 +48,7 @@ const Footer: React.FC = () => {
               <Link
                 key={link.href}
                 to={link.href}
-                className="text-sm font-medium text-stone-600 hover:text-amber-600 transition-colors whitespace-nowrap"
+                className="text-sm font-medium transition-colors whitespace-nowrap"
               >
                 {link.label}
               </Link>
@@ -63,7 +63,7 @@ const Footer: React.FC = () => {
                 target={link.href.startsWith('mailto:') ? undefined : '_blank'}
                 rel={link.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
                 aria-label={`${link.label} Profile`}
-                className="text-stone-500 hover:text-amber-600 transition-all duration-300 transform hover:scale-125"
+                className="transition-all duration-200 transform hover:scale-110"
               >
                 {React.cloneElement(link.icon, { className: 'w-6 h-6' })}
               </a>
@@ -71,9 +71,9 @@ const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-cream-200 text-center text-sm text-stone-500">
+        <div className="site-footer-divider mt-10 pt-8 border-t text-center text-sm">
           <p>&copy; {new Date().getFullYear()} Nibir Mahmud · Rangpur, Bangladesh.</p>
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+          <div className="mt-4 flex items-center justify-center">
             <button
               type="button"
               data-lab-trigger="true"
@@ -83,15 +83,11 @@ const Footer: React.FC = () => {
                 play('click');
                 toggleLabMenu();
               }}
-              className="inline-flex items-center gap-1.5 text-xs text-stone-500 hover:text-amber-600 transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-xs font-medium transition-colors whitespace-nowrap"
             >
               <FlaskConical className="w-3.5 h-3.5" />
               <span>Secret Lab (?)</span>
             </button>
-            <span className="text-stone-300" aria-hidden="true">·</span>
-            <Link to="/admin" className="text-stone-500 hover:text-amber-600 transition-colors text-xs whitespace-nowrap">
-              Admin Panel
-            </Link>
           </div>
         </div>
       </div>

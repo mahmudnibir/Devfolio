@@ -5,8 +5,11 @@ import projEcommerceImg from '../src/assets/images/proj_ecommerce_pixel_17978528
 import projChatImg from '../src/assets/images/proj_chat_pixel_1797852884551.jpg';
 import projDatavizImg from '../src/assets/images/proj_dataviz_pixel_1797852885033.jpg';
 import projCloudImg from '../src/assets/images/proj_cloud_pixel_1797852885262.jpg';
-import blogReactImg from '../src/assets/images/blog_react_pixel_1797852884186.jpg';
-import blogTypescriptImg from '../src/assets/images/blog_typescript_pixel_1797852885102.jpg';
+import blogImageDietImg from '../src/assets/images/blog_imagediet_cover_1797859887478.jpg';
+import blogGamesImg from '../src/assets/images/blog_games_cover_1797859890182.jpg';
+import blogCognifyImg from '../src/assets/images/blog_cognify_cover_1797859889158.jpg';
+import blogPredictorImg from '../src/assets/images/blog_predictor_cover_1797859907613.jpg';
+import blogPythonImg from '../src/assets/images/blog_python_cover_1797859909079.jpg';
 
 const blogPostsRaw = [
   {
@@ -35,7 +38,7 @@ Modern browsers already include fast image decoding and encoding primitives:
 
 Handling large batches teaches you quickly to release object URLs with \`URL.revokeObjectURL()\` after downloads and to process queues gracefully so the tab stays responsive even on older hardware.`,
     tags: ['JavaScript', 'Web Performance', 'Tools'],
-    imageUrl: blogReactImg,
+    imageUrl: blogImageDietImg,
     publishedDate: 'December 12, 2026',
   },
   {
@@ -72,7 +75,7 @@ function slideRow(row) {
 
 You can explore both live demos or browse the code in [2048](https://github.com/mahmudnibir/2048) and [Yahtzee](https://github.com/mahmudnibir/Yahtzee).`,
     tags: ['JavaScript', 'HTML', 'Game Dev'],
-    imageUrl: projDatavizImg,
+    imageUrl: blogGamesImg,
     publishedDate: 'November 24, 2026',
   },
   {
@@ -95,7 +98,7 @@ Unlike a regular web app where you own the page, an extension operates across dy
 2. Provide keyboard-friendly adjustments so learners never have to leave full screen.
 3. Build a clear landing page so people can inspect permissions and features before installing.`,
     tags: ['JavaScript', 'Chrome Extension', 'Productivity'],
-    imageUrl: projChatImg,
+    imageUrl: blogCognifyImg,
     publishedDate: 'November 05, 2026',
   },
   {
@@ -132,7 +135,7 @@ function calculateScore(input: ExamInputs): number {
 
 Check out the deployed tool at [probable-mark-predictor.vercel.app](https://probable-mark-predictor.vercel.app/).`,
     tags: ['TypeScript', 'React', 'Tools'],
-    imageUrl: blogTypescriptImg,
+    imageUrl: blogPredictorImg,
     publishedDate: 'October 14, 2026',
   },
   {
@@ -156,7 +159,7 @@ Check out the deployed tool at [probable-mark-predictor.vercel.app](https://prob
 
 Browse the full collection anytime on [github.com/mahmudnibir](https://github.com/mahmudnibir).`,
     tags: ['Python', 'Pygame', 'Automation'],
-    imageUrl: projCloudImg,
+    imageUrl: blogPythonImg,
     publishedDate: 'September 28, 2026',
   },
 ];

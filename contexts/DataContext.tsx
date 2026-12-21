@@ -44,9 +44,25 @@ function normalizePortfolioData(fetched: PortfolioData): PortfolioData {
       visitorData: fetched.visitorData || seedData.visitorData,
     };
   }
+  const seedCoverBySlug = new Map(seedData.blogPosts.map((p) => [p.slug, p.imageUrl]));
+  const normalizedBlogs = (fetched.blogPosts || seedData.blogPosts).map((post) => {
+    const freshCover = seedCoverBySlug.get(post.slug);
+    if (
+      freshCover &&
+      (!post.imageUrl ||
+        /blog_react_pixel|blog_typescript_pixel|proj_dataviz_pixel|proj_chat_pixel|proj_cloud_pixel/.test(
+          post.imageUrl
+        ))
+    ) {
+      return { ...post, imageUrl: freshCover };
+    }
+    return post;
+  });
+
   return {
     ...seedData,
     ...fetched,
+    blogPosts: normalizedBlogs,
     content: {
       hero: { ...seedData.content.hero, ...fetched.content?.hero },
       about: { ...seedData.content.about, ...fetched.content?.about },

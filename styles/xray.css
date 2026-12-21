@@ -69,9 +69,23 @@ html[data-xray="full"] header {
   backdrop-filter: blur(8px) !important;
 }
 
-html[data-xray="full"] footer {
-  background-color: rgba(11, 20, 32, 0.85) !important;
+html[data-xray="full"] footer,
+html[data-xray="full"] footer.site-footer {
+  background-color: rgba(11, 20, 32, 0.92) !important;
+  color: #e8f4fc !important;
   border-top: 1px dashed var(--bp-line-strong) !important;
+}
+
+html[data-xray="full"] footer.site-footer a,
+html[data-xray="full"] footer.site-footer button,
+html[data-xray="full"] footer.site-footer p,
+html[data-xray="full"] footer.site-footer span,
+html[data-xray="full"] footer.site-footer svg {
+  color: #e8f4fc !important;
+}
+
+html[data-xray="full"] footer.site-footer .site-footer-divider {
+  border-color: var(--bp-line) !important;
 }
 
 html[data-xray="full"] [data-xray-component] {
