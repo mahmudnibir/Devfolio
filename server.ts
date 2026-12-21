@@ -433,6 +433,39 @@ app.all(/^\/api\/.*/, (_req: Request, res: Response) => {
   res.status(404).json({ error: 'API endpoint not found.' });
 });
 
+const DEFAULT_OG_ORIGIN = 'https://ais-pre-ms2a6xhsjf7nijpfslbvrq-10952165035.asia-southeast1.run.app';
+const SAFE_HOST_RE = /^[a-zA-Z0-9.-]+(?::\d{1,5})?$/;
+
+function resolvePublicOrigin(req: Request): string {
+  const forwardedProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase();
+  const proto = forwardedProto === 'https' || forwardedProto === 'http' ? forwardedProto : req.protocol;
+  const rawHost = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim();
+
+  if (rawHost && SAFE_HOST_RE.test(rawHost) && (proto === 'https' || proto === 'http')) {
+    return `${proto}://${rawHost}`;
+  }
+
+  const configured = (process.env.APP_URL || '').trim().replace(/\/+$/, '');
+  if (configured) {
+    try {
+      const parsed = new URL(configured);
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        return parsed.origin;
+      }
+    } catch {
+      // Fall through to default origin
+    }
+  }
+
+  return DEFAULT_OG_ORIGIN;
+}
+
+function injectSocialOrigin(html: string, req: Request): string {
+  const origin = resolvePublicOrigin(req);
+  if (origin === DEFAULT_OG_ORIGIN) return html;
+  return html.replaceAll(DEFAULT_OG_ORIGIN, origin);
+}
+
 async function startServer(): Promise<void> {
   const isProd = process.env.NODE_ENV === 'production';
   const port = Number(process.env.PORT) || 3000;
@@ -443,12 +476,25 @@ async function startServer(): Promise<void> {
       server: { middlewareMode: true },
       appType: 'spa',
     });
+
+    app.get(['/', '/index.html'], async (req: Request, res: Response, next) => {
+      try {
+        const indexPath = path.resolve(__dirname, 'index.html');
+        const rawHtml = fs.readFileSync(indexPath, 'utf-8');
+        const transformed = await vite.transformIndexHtml(req.originalUrl, rawHtml);
+        res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8').send(injectSocialOrigin(transformed, req));
+      } catch (err) {
+        next(err);
+      }
+    });
+
     app.use(vite.middlewares);
   } else {
     const distPath = path.resolve(__dirname, 'dist');
-    app.use(express.static(distPath));
-    app.get(/.*/, (_req: Request, res: Response) => {
-      res.sendFile(path.join(distPath, 'index.html'));
+    const indexHtml = fs.readFileSync(path.join(distPath, 'index.html'), 'utf-8');
+    app.use(express.static(distPath, { index: false }));
+    app.get(/.*/, (req: Request, res: Response) => {
+      res.status(200).setHeader('Content-Type', 'text/html; charset=utf-8').send(injectSocialOrigin(indexHtml, req));
     });
   }
 
